@@ -14,15 +14,10 @@ This initial release is mostly just to demonstrate the idea, test out core funct
 
 Plans:
 
-* add more logging to the startFollowing command
-* make thumbnail and video independently optional
-* default storage location and version checking/upgrading
-* create key internally (instead of requiring the user to create it for us)
-* change HTML interface to also create a menu with the side-bar contents, not showing the sidebar on the play screen (just centring the video)
-* fix any static or usage errors to be safely handled as exit cases
+* add documentation to wiki regarding how this works
+* identify cause of intermittent timeout contacting IPFS (when stress-tested in isolation, this doesn't happen)
 * handle publication failure as something we can safely just log (this seems to happen often and we have no control over it - it also doesn't impact data model, just visibility)
-* **release 1.0-pre2**
-* create verbose mode
+* create verbose mode (key-value verbose mode - makes for effective testing but also log details on error)
 * formalize remaining TODOs
 * **release version 1.0**
 
