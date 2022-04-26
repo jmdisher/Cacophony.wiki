@@ -14,10 +14,11 @@ This initial release is mostly just to demonstrate the idea, test out core funct
 
 Plans:
 
-* add documentation to wiki regarding how this works
-* identify cause of intermittent timeout contacting IPFS (when stress-tested in isolation, this doesn't happen)
-* handle publication failure as something we can safely just log (this seems to happen often and we have no control over it - it also doesn't impact data model, just visibility)
+* handle publication failure as something we can safely just log (this is rare, but can happen in a well-functioning network since it is a slow operation - it also doesn't impact data model, just visibility)
 * create verbose mode (key-value verbose mode - makes for effective testing but also log details on error)
+** use env var, for now (maybe an option in later versions)
+* parse newlines in front-end
+* should we interpret octet-stream data as just "attachments"?
 * formalize remaining TODOs
 * **release version 1.0**
 
