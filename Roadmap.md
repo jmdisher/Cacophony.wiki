@@ -14,12 +14,7 @@ This initial release is mostly just to demonstrate the idea, test out core funct
 
 Plans:
 
-* handle publication failure as something we can safely just log (this is rare, but can happen in a well-functioning network since it is a slow operation - it also doesn't impact data model, just visibility)
-* create verbose mode (key-value verbose mode - makes for effective testing but also log details on error)
-** use env var, for now (maybe an option in later versions)
-* parse newlines in front-end
-* should we interpret octet-stream data as just "attachments"?
-* formalize remaining TODOs
+* usage testing and critical bug fixes
 * **release version 1.0**
 
 ## Version 2.0
@@ -27,6 +22,22 @@ Plans:
 This release is about improving usability and user-friendliness.  Concretely, this means that Cacophony will become a long-running process, hosting a web server.  The commands from version 1.0 will then become accessible via a dynamic web UI, including the ability to capture video/thumbnails from the user's web cam.  Since this will still be hosted at localhost, this won't require an HTTPS certificate.
 
 A break-down of the pre-release steps will be provided once this work begins.
+
+Plans:
+
+* embed HTTP server and create long-running mode
+* generate the JS data file upon request
+** this is just a stop-gap
+* create basic REST entry-points for read-only operations
+* replace generated JS data file with calls to the read-only entry-points
+* incrementally develop paths for writable methods (note that we will need an XSRF token for this, or some CORS design, since our URLs are trivially predictable, by design)
+* create ability to capture video/thumbnail from within the browser
+* make dynamic updates to data views
+* build command scheduler (mostly for periodic poll operations, etc)
+* create verbose mode (key-value verbose mode - makes for effective testing but also log details on error)
+** use env var, for now (maybe an option in later versions)
+* should we interpret octet-stream data as just "attachments"?
+* **release version 2.0**
 
 ## Version 3.0
 
