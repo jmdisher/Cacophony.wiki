@@ -5,6 +5,7 @@ Below is the sketch of the development and release plans for Cacophony.  This sh
 At a high-level, Cacophony is currently has 3 releases planned:
 
 * **Version 1.0**:  Tech demo of basic functionality
+  * **Version 1.1**:  IO scheduling improvement
 * **Version 2.0**:  Usability and interactive UI
 * **Version 3.0**:  Advanced caching and discoverability
 
@@ -17,9 +18,20 @@ Plans:
 * usage testing and critical bug fixes
 * **release version 1.0**
 
+### Version 1.1
+
+This was planned as a way to incrementally develop and deploy the core technology requirements of version 2.0.  Specifically, the IO scheduler it will require.  This should reduce the scope of version 2.0 changes to only the change required for the web UI.
+
+Plans:
+
+* IO scheduling improvements to core commands
+* **release version 1.1**
+
 ## Version 2.0
 
 This release is about improving usability and user-friendliness.  Concretely, this means that Cacophony will become a long-running process, hosting a web server.  The commands from version 1.0 will then become accessible via a dynamic web UI, including the ability to capture video/thumbnails from the user's web cam.  Since this will still be hosted at localhost, this won't require an HTTPS certificate.
+
+The plan is to preserve the 1.0 command-line functionality for automation purposes (although a lock file will prevent doing both at once).
 
 A break-down of the pre-release steps will be provided once this work begins.
 
@@ -35,7 +47,7 @@ Plans:
 * make dynamic updates to data views
 * build command scheduler (mostly for periodic poll operations, etc)
 * create verbose mode (key-value verbose mode - makes for effective testing but also log details on error)
-** use env var, for now (maybe an option in later versions)
+  * use env var, for now (maybe an option in later versions)
 * should we interpret octet-stream data as just "attachments"?
 * **release version 2.0**
 
