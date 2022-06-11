@@ -17,6 +17,8 @@ If you are finding your internet connection going down after running the IPFS no
     },
 ```
 
+More information on this section of the config file can be found in the [Go-IPFS docs for Swarm.ConnMgr](https://github.com/ipfs/go-ipfs/blob/master/docs/config.md#swarmconnmgr).
+
 ## Other users failing to resolve your public key?
 
 This is partly based on how IPNS manages its storage, where a published key typically won't remain on the network for more than 24-hours.
