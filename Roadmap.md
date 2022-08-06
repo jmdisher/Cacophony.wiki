@@ -4,12 +4,14 @@ Below is the sketch of the development and release plans for Cacophony.  This sh
 
 At a high-level, Cacophony is currently has 3 releases planned:
 
-* **Version 1.0**:  Tech demo of basic functionality
-  * **Version 1.1**:  IO scheduling improvement
+* (DONE) **Version 1.0**:  Tech demo of basic functionality
+  * (DONE) **Version 1.1**:  IO scheduling improvement
 * **Version 2.0**:  Usability and interactive UI
 * **Version 3.0**:  Advanced caching and discoverability
 
 ## Version 1.0
+
+This is done:  https://github.com/jmdisher/Cacophony/releases/tag/v1.0
 
 This initial release is mostly just to demonstrate the idea, test out core functionality, and support early-adopter experimentation.  All interactions with the system are done using the command-line interface and there is no long-running Cacophony process.  It starts up to make a change to read some data, then terminates.  An HTML interface can be generated but only for reading content in the system and linking to the data in the running IPFS node.
 
@@ -19,6 +21,8 @@ Plans:
 * **release version 1.0**
 
 ### Version 1.1
+
+This is done:  https://github.com/jmdisher/Cacophony/releases/tag/v1.1
 
 This was planned as a way to incrementally develop and deploy the core technology requirements of version 2.0.  Specifically, the IO scheduler it will require.  This should reduce the scope of version 2.0 changes to only the change required for the web UI.
 
@@ -37,13 +41,13 @@ A break-down of the pre-release steps will be provided once this work begins.
 
 Plans:
 
-* embed HTTP server and create long-running mode
+* (DONE) embed HTTP server and create long-running mode
 * generate the JS data file upon request
 ** this is just a stop-gap
 * create basic REST entry-points for read-only operations
 * replace generated JS data file with calls to the read-only entry-points
 * incrementally develop paths for writable methods (note that we will need an XSRF token for this, or some CORS design, since our URLs are trivially predictable, by design)
-* create ability to capture video/thumbnail from within the browser
+* (DONE) create ability to capture video/thumbnail from within the browser
 * make dynamic updates to data views
 * build command scheduler (mostly for periodic poll operations, etc)
 * create verbose mode (key-value verbose mode - makes for effective testing but also log details on error)
