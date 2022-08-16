@@ -42,9 +42,9 @@ Plans:
 * incrementally develop paths for writable methods
 * **release 2.0-pre4**
 * create verbose mode (key-value verbose mode - makes for effective testing but also log details on error)
-** use env var, for now (maybe an option in later versions)
+  * use env var, for now (maybe an option in later versions)
 * should we interpret octet-stream data as just "attachments"?
-* **release 2.0-pre4**
+* **release 2.0-pre5**
 * further stress/improve command scheduler
 * **release 2.0-rc1**
 * fix issues and continue with release candidates
