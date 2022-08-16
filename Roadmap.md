@@ -15,21 +15,11 @@ This is done:  https://github.com/jmdisher/Cacophony/releases/tag/v1.0
 
 This initial release is mostly just to demonstrate the idea, test out core functionality, and support early-adopter experimentation.  All interactions with the system are done using the command-line interface and there is no long-running Cacophony process.  It starts up to make a change to read some data, then terminates.  An HTML interface can be generated but only for reading content in the system and linking to the data in the running IPFS node.
 
-Plans:
-
-* usage testing and critical bug fixes
-* **release version 1.0**
-
 ### Version 1.1
 
 This is done:  https://github.com/jmdisher/Cacophony/releases/tag/v1.1
 
 This was planned as a way to incrementally develop and deploy the core technology requirements of version 2.0.  Specifically, the IO scheduler it will require.  This should reduce the scope of version 2.0 changes to only the change required for the web UI.
-
-Plans:
-
-* IO scheduling improvements to core commands
-* **release version 1.1**
 
 ## Version 2.0
 
@@ -37,22 +27,27 @@ This release is about improving usability and user-friendliness.  Concretely, th
 
 The plan is to preserve the 1.0 command-line functionality for automation purposes (although a lock file will prevent doing both at once).
 
-A break-down of the pre-release steps will be provided once this work begins.
-
 Plans:
 
-* (DONE) embed HTTP server and create long-running mode
-* generate the JS data file upon request
-** this is just a stop-gap
+* fix hard-coded MIME types
+* delete videos and thumbnails
 * create basic REST entry-points for read-only operations
 * replace generated JS data file with calls to the read-only entry-points
-* incrementally develop paths for writable methods (note that we will need an XSRF token for this, or some CORS design, since our URLs are trivially predictable, by design)
-* (DONE) create ability to capture video/thumbnail from within the browser
+* **release 2.0-pre2**
+* support audio-only posts
+* allow selecting thumbnails and videos via drag+drop or file selector
 * make dynamic updates to data views
+* **release 2.0-pre3**
 * build command scheduler (mostly for periodic poll operations, etc)
+* incrementally develop paths for writable methods
+* **release 2.0-pre4**
 * create verbose mode (key-value verbose mode - makes for effective testing but also log details on error)
-  * use env var, for now (maybe an option in later versions)
+** use env var, for now (maybe an option in later versions)
 * should we interpret octet-stream data as just "attachments"?
+* **release 2.0-pre4**
+* further stress/improve command scheduler
+* **release 2.0-rc1**
+* fix issues and continue with release candidates
 * **release version 2.0**
 
 ## Version 3.0
