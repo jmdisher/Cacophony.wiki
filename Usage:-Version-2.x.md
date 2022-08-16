@@ -32,6 +32,11 @@ $ java -jar Cacophony.jar --run
 
 This will then start a local web server you can interact with using your web browser:  http://127.0.0.1:8000
 
+There are optional arguments to this run command:
+
+* `--overrideCommand` - Allows you to specify the command which should be used to process videos, when requested from the WebUI.  This command should accept the input video on stdin and output the processed video on stdout (the default is `ffmpeg -i -  -c:v libvpx-vp9 -b:v 256k -filter:v fps=15 -c:a libopus -b:a 32k -f webm`).
+* `--commandSelection` - Allows you to enable the command setting option in the WebUI (as this defaults to being ignored, as of `2.0-pre1`).  The default mode is `STRICT` but `DANGEROUS` can be used to enable this feature.  WARNING:  This is dangerous as it allows the WebUI to request a command be run on your local system so be careful when enabling this mode!  It is mostly just exposed for easy experimentation but shouldn't be used in the long-term.
+
 **NOTE:**  This user interface will be explained in greater detail as it solidifies over the course of 2.x development.
 
 
