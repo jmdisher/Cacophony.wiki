@@ -29,15 +29,13 @@ The plan is to preserve the 1.0 command-line functionality for automation purpos
 
 Plans:
 
-* fix hard-coded MIME types
-* delete videos and thumbnails
-* create basic REST entry-points for read-only operations
-* replace generated JS data file with calls to the read-only entry-points
-* **release 2.0-pre2**
+* improve feedback in publish operation
+* fix unit testing around JsonGenerator
+* optimization of JsonGenerator postStruct
 * support audio-only posts
 * allow selecting thumbnails and videos via drag+drop or file selector
-* make dynamic updates to data views
 * **release 2.0-pre3**
+* make dynamic updates to data views
 * build command scheduler (mostly for periodic poll operations, etc)
 * incrementally develop paths for writable methods
 * **release 2.0-pre4**
