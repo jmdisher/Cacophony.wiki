@@ -29,20 +29,28 @@ The plan is to preserve the 1.0 command-line functionality for automation purpos
 
 Plans:
 
+* redesign FollowIndex management and cache interpretation
+  * avoid the confusing depth in this call-stack where the FollowIndex is modified at several different levels
+  * more explicitly document how we handle element-only cached elements versus data-leaf element caches
+  * more explicitly allow cache to grow and shrink during different operations:  Allow it to grow to 150% target when refreshing cache or adding new followee, then shrinking to 90% of target when cleaning up (thresholds may be changed before implementation)
+  * this new cache approach will also more correctly handle retries against IPFS when something goes wrong:  Grow first, shrink second - these actions, when in the correct order, can be retried without issue (they are essentially idempotent phases)
+* create explicit "shrink and GC" operation to allow forced cache cleanup when prefs are changed (and invoke GC on IPFS node)
+  * in the future, this can be used to avoid doing as much cleanup in cache update commands
 * improve feedback in publish operation
 * fix unit testing around JsonGenerator
 * optimization of JsonGenerator postStruct
+* **release 2.0-pre3**
 * support audio-only posts
 * allow selecting thumbnails and videos via drag+drop or file selector
-* **release 2.0-pre3**
+* **release 2.0-pre4**
 * make dynamic updates to data views
 * build command scheduler (mostly for periodic poll operations, etc)
 * incrementally develop paths for writable methods
-* **release 2.0-pre4**
+* **release 2.0-pre5**
 * create verbose mode (key-value verbose mode - makes for effective testing but also log details on error)
   * use env var, for now (maybe an option in later versions)
 * should we interpret octet-stream data as just "attachments"?
-* **release 2.0-pre5**
+* **release 2.0-pre6**
 * further stress/improve command scheduler
 * **release 2.0-rc1**
 * fix issues and continue with release candidates
