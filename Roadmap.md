@@ -49,6 +49,8 @@ Changes being considered for 2.x timeframe but not yet in plan (since these may 
 
 * Create new network data model version to support "replies" and additional description options for attachments, etc
 * Convert local data model entirely to event stream
+* Build JavaFX wrapper for self-contained distribution
+* Include a "quickstart" command to create a new channel, start following the demo channel, and refresh content
 
 ## Version 3.0
 
