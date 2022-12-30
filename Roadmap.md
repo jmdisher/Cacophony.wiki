@@ -29,16 +29,22 @@ The plan is to preserve the 1.0 command-line functionality for automation purpos
 
 Plans:
 
-* convenient video dimensions presets
-* make dynamic updates to data views
-* build server activity page
-  * start with "stop server" option, moving it from the publish page
-* build command scheduler (mostly for periodic poll operations, etc)
-* incrementally develop paths for writable methods
-* **release 2.0-pre5**
-* create verbose mode (key-value verbose mode - makes for effective testing but also log details on error)
-  * use env var, for now (maybe an option in later versions)
-* should we interpret octet-stream data as just "attachments"?
+* convert processor socket to update pattern, using background operations to hold the single instance we are allowed to use (avoids requirement to keep the page open while processing)
+* add force refresh command for followees
+* make dynamic updates to data views (convert the REST fetch into WebSocket listener with event structure)
+  * list of followees
+  * entries from followee
+* develop UI for writable commands
+  * add followee
+  * remove followee
+  * add recommendation
+  * remove recommendation
+  * delete post
+  * update description (with image)
+* expansion to command scheduler
+  * allow cancellation of pending or in-progress operations
+  * provide a context link, where sensible, for operations
+* should we interpret octet-stream (and other unknown MIME) data as just "attachments"?
 * **release 2.0-pre6**
 * further stress/improve command scheduler
 * **release 2.0-rc1**
