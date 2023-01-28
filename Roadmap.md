@@ -29,34 +29,18 @@ The plan is to preserve the 1.0 command-line functionality for automation purpos
 
 Plans:
 
-* convert processor socket to update pattern, using background operations to hold the single instance we are allowed to use (avoids requirement to keep the page open while processing)
-* add force refresh command for followees
-* make dynamic updates to data views (convert the REST fetch into WebSocket listener with event structure)
-  * list of followees
-  * entries from followee
-* develop UI for writable commands
-  * add followee
-  * remove followee
-  * add recommendation
-  * remove recommendation
-  * delete post
-  * update description (with image)
-* expansion to command scheduler
-  * allow cancellation of pending or in-progress operations
-  * provide a context link, where sensible, for operations
-* should we interpret octet-stream (and other unknown MIME) data as just "attachments"?
-* **release 2.0-pre6**
 * further stress/improve command scheduler
+* fix intermittent unit test failures (TestCacheSaturation and TestFollowUpdates)
+* better represent text field max length in the post UI (and how many chars are left, etc) - this is currently just a silent limit (enforced in the UI and the lower-levels of the system)
+    * the server-side should also fail when sent something too long instead of silently truncating it
 * **release 2.0-rc1**
 * fix issues and continue with release candidates
 * **release version 2.0**
-
-Changes being considered for 2.x timeframe but not yet in plan (since these may not be good ideas):
-
-* Create new network data model version to support "replies" and additional description options for attachments, etc
-* Convert local data model entirely to event stream
-* Build JavaFX wrapper for self-contained distribution
-* Include a "quickstart" command to create a new channel, start following the demo channel, and refresh content
+* update data model to support 3.x features
+* experiment with JavaFX launcher
+* verify no differences with IPFS Desktop
+* include a "quickstart" command to create a new channel, start following the demo channel, and refresh content
+* **release version 2.1**
 
 ## Version 3.0
 
