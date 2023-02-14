@@ -3,7 +3,7 @@ This document is meant as a high-level jumping-off point into understanding Caco
 
 ## What is this?
 
-Cacophony is an experiment in building a "Decentralized YouTube".  That is, it is meant for sharing videos between users who know about each other ("follow" each other - similar to a "subscription" in other systems) without any central server or user management system.
+Cacophony is an experiment in building a "Decentralized YouTube".  That is, it is meant for sharing videos between users who know about each other ("follow" each other - similar to a "subscription" in other systems) **without any central server or user management system**.
 
 A user can post a video to their channel and those following them will receive a copy.  The original author only needs to handle a fraction of this bandwith cost as their followers help them shoulder the burden of distributing it to their entire follower base.  Additionally, the followers will be able to discover when new videos are posted without any central management system.
 
@@ -19,13 +19,13 @@ To touch on the most basic usage:  If user A and B are both running IPFS nodes o
 
 ### What does "Decentralized" mean?
 
-This basically means that the there is no central storage or user management authority.  That is, no specific web site or company running this.
+This basically means that the there is **no central storage or user management authority**.  That is, **no specific web site or company** running this.
 
-While IPFS is inherently decentralized, some of the applications which use it still function in a mostly centralized way (as in, they still have a central server and often a central company or group of people who authorize the _blessing_ of the data they use as _authoritative_).  Cacophony, on the other hand, is designed to be purely decentralized, sitting directly on top of a locally-running IPFS node and depending on no central server or organization.
+While IPFS is inherently decentralized, some of the applications which use it still function in a mostly centralized way (as in, they still have a central server and often a central company or group of people who authorize the _blessing_ of the data they use as _authoritative_).  Cacophony, on the other hand, is **designed to be purely decentralized**, sitting directly on top of a locally-running IPFS node and depending on no central server or organization.
 
-More details on the distinction between client-server and peer-to-peer are discussed here:  [Peer-to-Peer-versus-Client-Server](./Peer-to-Peer-versus-Client-Server).
+More details on the distinction between client-server and peer-to-peer are discussed here:  [Peer-to-Peer-versus-Client-Server](/jmdisher/Cacophony/wiki/Peer-to-Peer-versus-Client-Server)
 
-The [home wiki page also discusses decentralization](../wiki#what-does-decentralized-mean)
+The [home wiki page also discusses decentralization](/jmdisher/Cacophony/wiki#what-does-decentralized-mean)
 
 
 ## How does it work?
@@ -34,11 +34,13 @@ Fundamentally, Cacophony stores 2 kinds of information:  "Leaf" video files and 
 
 All the meta-data and leaf videos are reachable from the top-level meta-data "root", which is signed by the user's public key.
 
+[![Basic sketch of user meta-data](img/high-level-data.jpg)](svg/high-level-data.svg)
+
 ### How does a follower get the data?
 
-The start of the process is that a follower resolves the user's public key.  This will give them the name of the most recent meta-data root file published by the user.
+The start of the process is that a follower **resolves the user's public key**.  This will give them the name of the most recent meta-data root file published by the user.
 
-From this point, the follower requests a copy of all of the meta-data.  Then, it selects a subset of the videos and requests a copy of those.
+From this point, the follower requests a copy of **all of the meta-data**.  Then, it selects a **subset of the videos** and requests a copy of those.
 
 ### Where is the data stored and where does it come from?
 
@@ -46,13 +48,13 @@ Every Cacophony user is running a copy of IPFS locally.  The data they have post
 
 When a follower requests a copy of this data, any node which has a copy can respond.  This means the original author or any of their followers.  As a result, following a user does quite literally _support_ their content as it allows the follower to shoulder some of their bandwidth burden.
 
-Additionally, since copies of the data can be found on so many different nodes, it means that any one of them (even the author) being offline doesn't mean that the data is innaccessible.  The more followers they have, the more redundant copies exist across the internet.
+Additionally, since copies of the data can be found on so many different nodes, it means that any one of them (even the author) being offline doesn't mean that the data is inaccessible.  The more followers they have, the more redundant copies exist across the internet.
 
 [![Data distributed across followers on the network](img/distributed-replication.jpg)](svg/distributed-replication.svg)
 
 ### How does this differ from centralized models?
 
-This purely peer-to-peer approach is very different from how centralized websites work, from the outside, but oddly similar to how they work, from the inside.  In effect, this allows that model to be turned inside out.
+This purely peer-to-peer approach is very different from how centralized websites work, from the outside, but oddly similar to how they work, from the inside.  In effect, Cacophony allows that model to be turned inside out.
 
 In a centralized model, a client requests a resource from a central website but this is really just a gateway into that organization's stored data.  For locality-based performance, but also redundancy and availability reasons, the organization already stores multiple copies of their data around the world.
 
@@ -65,9 +67,9 @@ There are a few ways Cacophony or IPFS could be modified in order to increase th
 
 ### Changing IPFS behaviour to not provide data
 
-This is probably the most obvious concern as some network configurations may trigger this, by accident.
+This is probably the most obvious concern as some **network configurations may trigger this, by accident**.
 
-In this approach (a traditional sort of "leeching" attack), Cacophony works as normal but the IPFS node is modified or restricted such that it will never provide its cached data to other users.  While doing this has minimal benefit to the user (as their upstream bandwidth isn't typically of concern to them), it would increase the bandwidth burden on the other users in the network, as they would provide the original data replicas to the leeching user but it would never go on to handle future requests from other users.
+In this approach (a traditional sort of _leeching attack_), Cacophony works as normal but the IPFS node is modified or **restricted such that it will never provide its cached data to other users**.  While doing this has minimal benefit to the user (as their upstream bandwidth isn't typically of concern to them), it would increase the bandwidth burden on the other users in the network, as they would provide the original data replicas to the leeching user but it would never go on to handle future requests from other users.
 
 While the network can typically view follower participants as an _investment_ (provide copies for one user to avoid providing copies to multiple users later), this case would be purely a loss (provide the one set of copies for no later offload benefit).
 
@@ -75,53 +77,50 @@ A user in this situation would also never be able to provide data related to the
 
 ### Changing Cacophony behaviour to not cache any data
 
-This concern would require modifying Cacophony to not pin any local data it is caching, pulling all data directly across the network.  If this were a viable use-case, it would be similar to the previous but further punished by repeated data accesses (or further minimized by not viewing most of the data which would otherwise be cached).
+This concern would require modifying Cacophony to not pin any local data it is caching, **pulling all data directly across the network**.  If this were a viable use-case, it would be similar to the previous but further punished by repeated data accesses (or further minimized by not viewing most of the data which would otherwise be cached).
 
-However, this attack wouldn't benefit the user performing it because it would result in a terrible user experience.  This is a case of "making a weakness into a strength" since IPFS is poorly suited for streaming video (it doesn't always fetch data in order and it can't reasonably seek through a stream of remote data).  Cacophony relies on local data caching in order to provide a responsive and reliable user experience so bypassing this would result the system running very poorly.
+However, this attack wouldn't benefit the user performing it because it would result in a terrible user experience.  This is a case of **making a weakness into a strength** since IPFS is poorly suited for streaming video (it doesn't always fetch data in order and it can't reasonably seek through a stream of remote data).  Cacophony relies on local data caching in order to provide a responsive and reliable user experience so bypassing this would result the system running very poorly.
 
-As this wouldn't benefit the user, it would only be viable as a stand-alone denial-of-service attack.  However, it would be less effective than most other similar attacks since it may need to attack a large number of nodes (the benefit of the distributed system).
+As this wouldn't benefit the user, it would only be viable as a stand-alone denial-of-service attack.  However, it would be less effective than most other similar attacks since **it may need to attack a large number of nodes** (the benefit of the distributed system).
 
 
 ## Scalability concerns
 
-Fundamentally, Cacophony is an experiment to observe how systems like IPFS could potentially be used to handle bandwidth-heavy decentralized use-cases.  So, the scalability concerns haven't been studied in great detail as it exists to demonstrate how they may practically manifest.  However, there are a few areas of interest worth mentioning.
+Fundamentally, **Cacophony is an experiment** to observe how systems like IPFS could potentially be used to handle bandwidth-heavy decentralized use-cases.  So, the scalability concerns haven't been studied in great detail as it exists to demonstrate how they may practically manifest.  However, there are a few areas of interest worth mentioning.
 
 ### Storage
 
-It isn't yet obvious how to optimally use the storage on each participant's machine to best distribute data replicas across the network.  However, the raw storage capacity of even low-end consumer PCs have a lot of storage to work with (typically over 512 GB), much of which they don't fully use.
+It isn't yet obvious how to optimally use the storage on each participant's machine to best distribute data replicas across the network.  However, the raw storage capacity of even low-end consumer PCs have a lot of storage to work with (typically over 512 GB), **much of which they don't use**.
 
 In terms of what storage each user needs, they would need to store all of their own videos and some subset of the videos from those they follow.
 
 ### Bandwidth
 
-It is unknown how well this system will work on a variety of consumer internet connections, with very different upstream bandwidth capacities.
+It is unknown how well this system will work on a variety of consumer internet connections, with very **different upstream bandwidth capacities**.
 
 The main concern is with the number of uploaded copies the original author needs to provide.  Given that each follower also handles some of that burden, this should scale very well (something similar to `O(log(n))`).
 
 ### Distributed hash table
 
-The core data structure all IPFS use-cases depend on is the distributed hash table (DHT).  It is unknown how well this data structure scales when populated with lots of replicas of small files.  Cacophony is an example use-case to further explore this.
+The core data structure all IPFS use-cases depend on is the distributed hash table (DHT).  It is unknown how well this data structure scales when populated with **lots of replicas of small files**.  Cacophony is an example use-case to further explore this.
 
 ### IPNS
 
-IPNS (full name _InterPlanetary Naming System_) is the system Cacophony uses to publish new root meta-data for other users to find, via its public key.  While this structure should scale well (each key only stores a single piece of data) and can degrade if need be (the entries in this system are short-lived - typically ~24 hours), it isn't yet obvious how this system would respond to a large number of keys being periodically refreshed.
+IPNS (full name _InterPlanetary Naming System_) is the system Cacophony uses to publish new root meta-data for other users to find, via its **public key**.  While this structure should scale well (each key only stores a single piece of data) and can degrade if need be (the entries in this system are short-lived - typically ~24 hours), it isn't yet obvious how this system would respond to a large number of keys being periodically refreshed.
 
 
 ## Current limitations and future plans
 
-Cacophony is, at its heart, an experiment and attempt to bolster conversation around fully peer-to-peer decentralized applications.  As such, it is more of an evolving tech demo than a traditional user product.  This means that there are ideas for the future to increase both usability but also efficiency and capability.
+Cacophony is, at its heart, an experiment and attempt to bolster conversation around **fully peer-to-peer decentralized applications**.  As such, it is more of an evolving tech demo than a traditional user product.  This means that there are ideas for the future to increase both usability but also efficiency and capability.
 
 ### Discoverability
 
-Currently, finding other users on the system is difficult.  Aside from finding their public key in some other location, where you already know them, the only way users can find each other is via the users recommended by users they are already following.
+Currently, **finding other users on the system is difficult**.  Aside from finding their public key in some other location, where you already know them, the only way users can find each other is via the users recommended by users they are already following.
 
-There are some [discussions underway related to data model changes](/jmdisher/Cacophony/discussions/3) which may allow for more complex data references within the user meta-data, allowing for easier user discovery and more complex interactions, directly within the decentralized data model.
+There are some [discussions underway related to data model changes](/jmdisher/Cacophony/discussions/3) which may allow for more complex data references within the user meta-data, allowing for easier user **discovery and more complex interactions**, directly within the decentralized data model.
 
 [![User C can see B via recommendation, but that is all](img/follow-recommend.jpg)](svg/follow-recommend.svg)
 
 ### Cache flexibility
 
-Currently, the local data cache is fairly rigid in that it only replicates the followee data it decides it should cache but doesn't allow the user any ability to cache additional data for local use.  This renders the system unable to handle any but the simplest use-cases.  The plans for version 3.x are largely based around addressig this.
-
-
-
+Currently, the **local data cache is fairly rigid** in that it only replicates the followee data it decides it should cache but doesn't allow the user any ability to cache additional data for local use.  This renders the system unable to handle any but the simplest use-cases.  **The plans for version 3.x are largely based around addressing this**.
