@@ -15,7 +15,7 @@ IPFS stands for "InterPlanetary File System" and is provides a way to store and 
 
 More information on IPFS can be found here:  [https://ipfs.tech/](https://ipfs.tech/).
 
-To touch on the most basic usage:  If user A and B are both running IPFS nodes on their systems and user A uploads a file, their node will give them a name (technically a _hash_).  User B can then ask their node for the file with that hash and they will receive a copy without any special central server.  They have this capability just by both running the software and being attached to the internet.
+To touch on the most **basic usage**:  If user A and B are both running IPFS nodes on their systems and user A uploads a file, their node will give them a name (technically a _hash_).  User B can then ask their node for the file with that hash and they will receive a copy without any special central server.  They have this capability just by both running the software and being attached to the internet.
 
 ### What does "Decentralized" mean?
 
@@ -30,9 +30,12 @@ The [home wiki page also discusses decentralization](/jmdisher/Cacophony/wiki#wh
 
 ## How does it work?
 
-Fundamentally, Cacophony stores 2 kinds of information:  "Leaf" video files and "meta-data" XML files.  The meta-data is small, describing the user and the list of videos they have posted, while the video files are the bulk of the data.
+Fundamentally, Cacophony stores 2 kinds of information:
 
-All the meta-data and leaf videos are reachable from the top-level meta-data "root", which is signed by the user's public key.
+1. "Leaf" video files:  These are the actual videos being shared and represent the bulk of the data in the system.
+1. "Meta-data" XML files:  These files are small, describing the user and the list of videos they have posted.  They are used to find the videos and their descriptions.
+
+All the meta-data and leaf videos are reachable from the top-level meta-data "root", which is signed by the user's **public key**.  This public key is also how the users are identified, since there is no centralized user management.
 
 [![Basic sketch of user meta-data](img/high-level-data.jpg)](svg/high-level-data.svg)
 
@@ -42,19 +45,21 @@ The start of the process is that a follower **resolves the user's public key**. 
 
 From this point, the follower requests a copy of **all of the meta-data**.  Then, it selects a **subset of the videos** and requests a copy of those.
 
+Periodically, Cacophony checks to see if the meta-data root for the user has changed.  If so, it will copy the new meta-data, release the old copies, and select a subset of the videos added to copy.
+
 ### Where is the data stored and where does it come from?
 
-Every Cacophony user is running a copy of IPFS locally.  The data they have posted or the data they have copied as a follower is stored on their machine in a location managed by the IPFS node software.
+**Every Cacophony user is running a copy of IPFS locally**.  The data they have posted or the data they have copied as a follower is stored on their machine in a location managed by the IPFS node software.
 
-When a follower requests a copy of this data, any node which has a copy can respond.  This means the original author or any of their followers.  As a result, following a user does quite literally _support_ their content as it allows the follower to shoulder some of their bandwidth burden.
+When a follower requests a copy of this data, **any node which has a copy can respond**.  This means the original author or any of their followers.  As a result, following a user does quite literally _support_ their content as it allows the follower to shoulder some of their bandwidth burden.
 
-Additionally, since copies of the data can be found on so many different nodes, it means that any one of them (even the author) being offline doesn't mean that the data is inaccessible.  The more followers they have, the more redundant copies exist across the internet.
+Additionally, since copies of the data can be found on so many different nodes, it means that any one of them (even the author) being offline doesn't mean that the data is inaccessible.  **The more followers they have, the more redundant copies exist across the internet**.
 
 [![Data distributed across followers on the network](img/distributed-replication.jpg)](svg/distributed-replication.svg)
 
 ### How does this differ from centralized models?
 
-This purely peer-to-peer approach is very different from how centralized websites work, from the outside, but oddly similar to how they work, from the inside.  In effect, Cacophony allows that model to be turned inside out.
+This purely peer-to-peer approach is very different from how centralized websites work, from the outside, but oddly similar to how they work, from the inside.  In effect, **Cacophony allows that model to be turned inside out**.
 
 In a centralized model, a client requests a resource from a central website but this is really just a gateway into that organization's stored data.  For locality-based performance, but also redundancy and availability reasons, the organization already stores multiple copies of their data around the world.
 
