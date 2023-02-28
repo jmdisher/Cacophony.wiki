@@ -1,5 +1,15 @@
 This document is meant as a high-level jumping-off point into understanding Cacophony.  It assumes some minimal familiarity with IPFS and basic understanding of network software, but nothing in deep detail.  This is written based on the version 2.0 release candidate builds.
 
+### Background:  Public-private Keys
+
+This document refers to **public keys** and **private keys**.  While this is a complicated topic, only a basic understanding is required to know how they are used by IPFS and Cacophony.
+
+These keys are **produced as a pair**, and are used with **cryptographic signatures**.  These signatures are small pieces of data **created** by applying the private key to a piece of data you want to sign.  Anyone with the public key can use it to **validate** that the signature was applied by the corresponding private key **without** being able to produce the signature, itself, or have any knowledge of the private key.
+
+This usage is common when the creator of a piece of data wants to **prove to others that the data hasn't changed** since they created it.
+
+**Cacophony users** request that IPFS **sign their data** using the private key and their **followers can then look this up and validate it using the public key**.  This is why users are identified by their public keys.
+
 
 ## What is this?
 
@@ -35,7 +45,7 @@ Fundamentally, Cacophony stores 2 kinds of information:
 1. "Leaf" video files:  These are the actual videos being shared and represent the bulk of the data in the system.
 1. "Meta-data" XML files:  These files are small, describing the user and the list of videos they have posted.  They are used to find the videos and their descriptions.
 
-All the meta-data and leaf videos are reachable from the top-level meta-data "root", which is signed by the user's **public key**.  This public key is also how the users are identified, since there is no centralized user management.
+All the meta-data and leaf videos are reachable from the top-level meta-data "root", which is signed by the user's **private key**.  The corresponding **public key** is also how the users are identified, since there is no centralized user management.
 
 [![Basic sketch of user meta-data](img/high-level-data.jpg)](svg/high-level-data.svg)
 
@@ -95,7 +105,7 @@ Fundamentally, **Cacophony is an experiment** to observe how systems like IPFS c
 
 ### Storage
 
-It isn't yet obvious how to optimally use the storage on each participant's machine to best distribute data replicas across the network.  However, the raw storage capacity of even low-end consumer PCs have a lot of storage to work with (typically over 512 GB), **much of which they don't use**.
+It isn't yet obvious how to optimally use the storage on each participant's machine to best distribute data replicas across the network.  However, the raw storage capacity of even low-end consumer PCs have a lot of space to work with (typically over 512 GB), **much of which they don't use**.
 
 In terms of what storage each user needs, they would need to store all of their own videos and some subset of the videos from those they follow.
 
