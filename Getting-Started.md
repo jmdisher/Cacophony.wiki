@@ -4,7 +4,7 @@ In order to use Cacophony, you will need an [IPFS node](https://ipfs.io/) ([go-i
 
 Download the [latest Cacophony release](https://github.com/jmdisher/Cacophony/releases) and unzip it.
 
-Note that Cacophony requires Java 16 or later.
+Note that Cacophony requires **Java 16** or later.
 
 ### Start IPFS
 
@@ -29,7 +29,41 @@ java -jar Cacophony.jar --createNewChannel --ipfs /ip4/127.0.0.1/tcp/5001
 
 (Note the `/ip4/127.0.0.1/tcp/5001` from above - it may be different for you but this is the default)
 
-If you see `Channel created and published to Cacophony!`, then your channel is created.
+If you see `Initial state published to Cacophony!`, then your channel is created.
+
+## Version 2.x Instructions
+
+Once the channel has been created, you can start the interactive Web UI.
+
+```
+java -jar Cacophony.jar --run
+```
+
+This will print `Cacophony interactive server running: http://127.0.0.1:8000`.  You can now open this in your browser:  [http://127.0.0.1:8000](http://127.0.0.1:8000).
+
+### Follow Demo Channel
+
+From here, the best way to get started is to follow the demo channel.  Go to [http://127.0.0.1:8000/following.html](http://127.0.0.1:8000/following.html) and enter the demo channel key (`z5AanNVJCxnJ6qSdFeWsMDaivGJPPCVx8jiopn9jK7aUThhuQjhERku`) in the box and click "Check User".
+
+This will load the information about the demo user and give you the option to follow them.  Here, click "Start Following User".  This will begin following them (which may take a while) but will reset the UI to show that they are now followed once ready.
+
+NOTE (version 2.0):  There is currently a bug where the list of posts from newly-followed users don't appear in the list until the server is restarted.  This will be fixed soon!
+
+### General Usage
+
+The options on the left or top of the page allow for navigation but here are some common actions:
+
+* View or change your user details:  [http://127.0.0.1:8000/user.html](http://127.0.0.1:8000/user.html).  Note that this also where you can see your `Public Key` to give that out to other users who may want to follow you.
+* Check the content from the users you follow:  [http://127.0.0.1:8000/following.html](http://127.0.0.1:8000/following.html)
+* Create and publish videos/posts:  [http://127.0.0.1:8000/publish.html](http://127.0.0.1:8000/publish.html)
+* Stop the server (makes sure nothing is still running):  [http://127.0.0.1:8000/status.html](http://127.0.0.1:8000/status.html)
+
+
+## Version 1.x Instructions
+
+Version 1.x didn't have the Web UI so each command must be issued via the command-line.
+
+NOTE:  These commands are still supported in version 2.x but the Web UI is typically friendlier to use.
 
 ### Follow Demo Channel
 
