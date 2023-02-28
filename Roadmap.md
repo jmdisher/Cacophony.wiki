@@ -6,7 +6,8 @@ At a high-level, Cacophony is currently has 3 releases planned:
 
 * (DONE) **Version 1.0**:  Tech demo of basic functionality
   * (DONE) **Version 1.1**:  IO scheduling improvement
-* **Version 2.0**:  Usability and interactive UI
+* (DONE) **Version 2.0**:  Usability and interactive UI
+  * **Version 2.1**:  Add some additional commands and improve general usage flow
 * **Version 3.0**:  Advanced caching and discoverability
 
 ## Version 1.0
@@ -23,30 +24,48 @@ This was planned as a way to incrementally develop and deploy the core technolog
 
 ## Version 2.0
 
+This is done:  https://github.com/jmdisher/Cacophony/releases/tag/v2.0
+
 This release is about improving usability and user-friendliness.  Concretely, this means that Cacophony will become a long-running process, hosting a web server.  The commands from version 1.0 will then become accessible via a dynamic web UI, including the ability to capture video/thumbnails from the user's web cam.  Since this will still be hosted at localhost, this won't require an HTTPS certificate.
 
 The plan is to preserve the 1.0 command-line functionality for automation purposes (although a lock file will prevent doing both at once).
 
+### Version 2.1
+
+This release is about further improving common usage patterns and stabilizing interfaces to allow common usage idioms and potential plugability of the UI, in the future.
+
 Plans:
 
-* further stress/improve command scheduler
-* fix intermittent unit test failures (TestCacheSaturation and TestFollowUpdates)
-* better represent text field max length in the post UI (and how many chars are left, etc) - this is currently just a silent limit (enforced in the UI and the lower-levels of the system)
-    * the server-side should also fail when sent something too long instead of silently truncating it
-* **release 2.0-rc1**
-* fix issues and continue with release candidates
-* **release version 2.0**
-* update data model to support 3.x features
-* experiment with JavaFX launcher
+* are users followed missing from the new event API?
+  * is this not correctly plumbed through?
 * verify no differences with IPFS Desktop
 * include a "quickstart" command to create a new channel, start following the demo channel, and refresh content
-* **release version 2.1**
+* create a basic "confirm" widget for all delete operations
+* "edit post" interface and command
+* "rebroadcast post" interface and command
+* background "start following" and "stop following" logic
+  * make sure that this waits in the right order, since the current approach doesn't give much information in the console
+* verify that video processing fails with a useful error if command not found
+* figure out why we can't get followee data after the system has been running a long time
+  * is this when we fail a refresh?
+* provide "combined" view, showing everything sorted by either when it was cached or when it was published
+* create a common link to pre-populate follow interface
+* formalize entire REST and WebSocket interface
+* test what happens when the IPFS node is "full" when we try to pin
+  * document how to update IPFS data store size
+
 
 ## Version 3.0
 
 This release will be about improving discoverability and more dynamic cache usage.  For example, the user will be able to view arbitrary users/entries without first following them and will be able to "favourite" a post by anyone in order to keep it pinned locally.
 
-A break-down of the pre-release steps will be provided once this work begins.
+Preliminary plans:
+
+* update data model to support 3.x features
+  * should we interpret octet-stream (and other unknown MIME) data as just "attachments"?
+* favourites and explicit loading functionality
+* make the "read description", and related commands, use the explicit cache
+
 
 # Future?
 
@@ -56,3 +75,4 @@ Beyond version 3, there are no concrete plans.  Some ideas in the brainstorming 
 * Different kinds of content:  Cacophony could be trivially expanded from a video channel into web logging, image publications, general data distribution, etc.  The only limitation is deciding how to differentiate between them and present them appropriately.
 * Encryption:  Given that all the data is currently public, which may not be desired, it may be convenient to support internal encryption/decryption of specific channels (assuming the decryption key was communicated some other way).
 * Improved support for quasi-centralized gateways:  While the core of Cacophony is decentralized, gateways which curate selected data for specific communities or provide the hosting capabilities to mobile users will likely eventually be of interest.  It may be useful for this reference implementation to offer basic support for these use-cases.
+* Should we create a JavaFX entry-point and build in order to side-step the Java dependency?
