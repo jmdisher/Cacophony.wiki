@@ -45,9 +45,7 @@ This will print `Cacophony interactive server running: http://127.0.0.1:8000`.  
 
 From here, the best way to get started is to follow the demo channel.  Go to [http://127.0.0.1:8000/following.html](http://127.0.0.1:8000/following.html) and enter the demo channel key (`z5AanNVJCxnJ6qSdFeWsMDaivGJPPCVx8jiopn9jK7aUThhuQjhERku`) in the box and click "Check User".
 
-This will load the information about the demo user and give you the option to follow them.  Here, click "Start Following User".  This will begin following them (which may take a while) but will reset the UI to show that they are now followed once ready.
-
-NOTE (version 2.0):  There is currently a bug where the list of posts from newly-followed users don't appear in the list until the server is restarted.  This will be fixed soon!
+This will load the information about the demo user and give you the option to follow them.  Here, click "Start Following User".  This will begin following them (which may take a while) but will reset the UI to show that they are now followed once ready.  Clicking on the user, once they are followed, will show you the list of posts they have made.
 
 ### General Usage
 
