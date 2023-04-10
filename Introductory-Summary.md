@@ -76,6 +76,11 @@ In a sense, Cacophony resembles how such a system would work if the centralized 
 Take a look at the [Getting Started](/jmdisher/Cacophony/wiki/Getting-Started) page to see detailed instructions around how to start using the system.
 
 
+### Is there a mobile version?
+
+No.  Both IPFS and Cacophony assume that they are running on a full computer.  While modern smart phones easily could run these systems, from a hardware perspective, the vendors of these devices have locked them down to the point where this isn't an option.
+
+
 ## What about bad actors?
 
 There are a few ways Cacophony or IPFS could be modified in order to increase the load on the system for nefarious purposes.  Cacophony doesn't seek to explicitly stop these but does provide explanations for how they shouldn't benefit an attacker, in the common case.  A few of these concerns are described here.
