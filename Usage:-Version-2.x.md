@@ -1,7 +1,16 @@
 Version 2.x provides a long-running process with an interactive WebUI, as well as the version 1.x command-line interface.  Below is an explanation of the basic usage of this version.  It is assumed that an IPFS node is already running, locally.
 
 
-### Create your Cacophony channel
+### Create your Cacophony channel (2.1)
+
+With the IPFS node running, you can now create a channel (channel creation is required even if you are just following others):
+
+```
+# Creates your Cacophony channel in the default storage directory (~/.cacophony) using the default "Cacophony" key name.
+$ java -jar Cacophony.jar --createNewChannel
+```
+
+### Create your Cacophony channel (2.0)
 
 With the IPFS node running, you can now create a channel (channel creation is required even if you are just following others):
 
