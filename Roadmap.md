@@ -7,8 +7,9 @@ At a high-level, Cacophony is currently has 3 releases planned:
 * (DONE) **Version 1.0**:  Tech demo of basic functionality
   * (DONE) **Version 1.1**:  IO scheduling improvement
 * (DONE) **Version 2.0**:  Usability and interactive UI
-  * **Version 2.1**:  Add some additional commands and improve general usage flow
-* **Version 3.0**:  Advanced caching and discoverability
+  * (Release Candidate) **Version 2.1**:  Add some additional commands and improve general usage flow
+* **Version 3.0**:  Multi-channel support and improved cache operations
+  * **Version 3.1**:  Updated on-IPFS data model for enhanced discovery
 
 ## Version 1.0
 
@@ -32,44 +33,47 @@ The plan is to preserve the 1.0 command-line functionality for automation purpos
 
 ### Version 2.1
 
-This release is about further improving common usage patterns and stabilizing interfaces to allow common usage idioms and potential plugability of the UI, in the future.
+This is currently in release candidate phase:  https://github.com/jmdisher/Cacophony/releases/tag/v2.1-rc1
 
-Plans:
+This release is about further improving common usage patterns and stabilizing interfaces to allow common usage idioms and potential plugability of the UI, in the future.  A key goal for this release is to begin looking more broadly to grow the conversation around native peer-to-peer applications on IPFS.
 
-* are users followed missing from the new event API?
-  * is this not correctly plumbed through?
-* verify no differences with IPFS Desktop
-* include a "quickstart" command to create a new channel, start following the demo channel, and refresh content
-* create a basic "confirm" widget for all delete operations
-* "edit post" interface and command
-* "rebroadcast post" interface and command
-* background "start following" and "stop following" logic
-  * make sure that this waits in the right order, since the current approach doesn't give much information in the console
-* verify that video processing fails with a useful error if command not found
-* figure out why we can't get followee data after the system has been running a long time
-  * is this when we fail a refresh?
-* provide "combined" view, showing everything sorted by either when it was cached or when it was published
-* create a common link to pre-populate follow interface
-* formalize entire REST and WebSocket interface
-* test what happens when the IPFS node is "full" when we try to pin
-  * document how to update IPFS data store size
-
+This release also introduced the `--quickstart`, `--editPost`, and `--rebroadcast` commands and removed the `--htmlOutput` command.
 
 ## Version 3.0
 
-This release will be about improving discoverability and more dynamic cache usage.  For example, the user will be able to view arbitrary users/entries without first following them and will be able to "favourite" a post by anyone in order to keep it pinned locally.
+This release has 2 primary goals:
 
-Preliminary plans:
+1. Add support for publishing multiple channels from the same installation
+1. Expand cache versatility to allow more flexible followee caching as well as short-term explicit caching and permanent favourites caching
 
-* update data model to support 3.x features
+Plans:
+
+* re-design local data model serialization strategy
+  * consider adding transactional elements, hooked into higher-level logic
+* create design for multi-channel storage but also "current channel" in the UI, where relevant (arguably only matters for publication)
+* allow late-adding entries to followee cache
+  * this may also make it reasonable to include a "fully lazy" or "lazy and most recent only" caching strategy
+  * make sure that UI can reflect the "not currently cached" state
+* create "explicit" cache for short-term data
+  * this cache is purely transparent to the user, just being used to support corner-cases of the UI
+  * information about uncached users and posts will go through this, using it much as a traditional read-through cache
+  * limit mechanism for this cache still to be defined (probably just another preference)
+* introduce "favourite" capability for a post where the pinned data associated with it will never be purged
+  * create ability to view this favourite cache
+
+### Version 3.1
+
+This version is primarily about the introduction of a new on-IPFS data model to allow for better user discovery, further types of interaction, and expanded file attachment interpretations.  The on-IPFS data model changes will require some discussion before proceeding with these.
+
+Sketch plans:
+
+* "replyTo" support in data model
+* updated "attachment" interpretation strategy
   * should we interpret octet-stream (and other unknown MIME) data as just "attachments"?
-* favourites and explicit loading functionality
-* make the "read description", and related commands, use the explicit cache
-
 
 # Future?
 
-Beyond version 3, there are no concrete plans.  Some ideas in the brainstorming pile are:
+Beyond version 3.1, there are no concrete plans.  Some ideas in the brainstorming pile are:
 
 * Pluggable web UI:  Allow third-party web interfaces to be created, depending only on the Cacophony server's interface to maintain compatibility.  This is because those with front-end development talents and systems-level development talents rarely overlap so decoupling the project allows these concerns to be managed completely independently.
 * Different kinds of content:  Cacophony could be trivially expanded from a video channel into web logging, image publications, general data distribution, etc.  The only limitation is deciding how to differentiate between them and present them appropriately.
