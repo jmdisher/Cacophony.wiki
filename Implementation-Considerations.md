@@ -39,6 +39,8 @@ The schema files for version 1 of the on-IPFS data model can be found here:  htt
 
 The script which is run locally to generate the glue code can be found here:  https://github.com/jmdisher/Cacophony/blob/master/src/generate_data.sh
 
+The `GlobalData` helpers for serializing/deserializing the glue objects can be found here:  https://github.com/jmdisher/Cacophony/blob/master/src/com/jeffdisher/cacophony/data/global/GlobalData.java
+
 
 ## Cacophony "Commands"
 
@@ -49,3 +51,14 @@ These commands are implementations of the `ICommand` interface and can mostly be
 An example of running such a command in the simple command-line mode can be found here:  https://github.com/jmdisher/Cacophony/blob/9efba22f7c59034f94926d5ce504be2b3aedd42b/src/com/jeffdisher/cacophony/Cacophony.java#L117
 
 The [interactive server](https://github.com/jmdisher/Cacophony/blob/master/src/com/jeffdisher/cacophony/interactive/InteractiveServer.java) synthesizes these command objects for some of its operations, as well.  For example, here is a case where the REST entry-point for editing a post uses the same command as the command-line:  https://github.com/jmdisher/Cacophony/blob/9efba22f7c59034f94926d5ce504be2b3aedd42b/src/com/jeffdisher/cacophony/interactive/POST_Form_EditPost.java#L50
+
+
+## IO Scheduling
+
+The IPFS library Cacophony uses for interacting with the local node provides a simple synchronous interface over the IPFS node's API server.  As these operations are network-bound, we want to be able to run many concurrently.  In order to support this, while still exposing a largely synchronous abstraction, we use `futures` returned by the [MultiThreadedScheduler](https://github.com/jmdisher/Cacophony/blob/master/src/com/jeffdisher/cacophony/scheduler/MultiThreadedScheduler.java).
+
+Additionally, we must consider how most of the IPFS operations fail as a timeout.  For example, trying to `pin` a CID which doesn't exist will just result in the node searching for it on the network, forever.  Note that this is the nature of the type of system that IPFS is:  Not all of the data model is in a single place so there isn't exactly a "file not found" result, more of a "you aren't looking hard enough".
+
+Cacophony handles this case by using different timeout thresholds for different operations, as found in [IpfsConnection](https://github.com/jmdisher/Cacophony/blob/master/src/com/jeffdisher/cacophony/logic/IpfsConnection.java).
+
+The main concern here is that a `pin` operation could take a very long time if it is pinning a large piece of data, while it could also take a long time since the data isn't found.  In order to fast-fail the cases where the data isn't found, we typically only attempt a `pin` after successfully looking up the `size` of the data (since we typically need to check it is within limits, anyway).  While this can still fail in the pin due to the data disappearing, this at least allows for a fast-fail detection in the common case.
