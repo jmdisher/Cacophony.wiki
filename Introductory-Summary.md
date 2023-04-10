@@ -1,31 +1,23 @@
 This document is meant as a high-level jumping-off point into understanding Cacophony.  It assumes some minimal familiarity with IPFS and basic understanding of network software, but nothing in deep detail.  This is written based on the version 2.0 release candidate builds.
 
-### Background:  Public-private Keys
-
-This document refers to **public keys** and **private keys**.  While this is a complicated topic, only a basic understanding is required to know how they are used by IPFS and Cacophony.
-
-These keys are **produced as a pair**, and are used with **cryptographic signatures**.  These signatures are small pieces of data **created** by applying the private key to a piece of data you want to sign.  Anyone with the public key can use it to **validate** that the signature was applied by the corresponding private key **without** being able to produce the signature, itself, or have any knowledge of the private key.
-
-This usage is common when the creator of a piece of data wants to **prove to others that the data hasn't changed** since they created it.
-
-**Cacophony users** request that IPFS **sign their data** using the private key and their **followers can then look this up and validate it using the public key**.  This is why users are identified by their public keys.
-
 
 ## What is this?
 
 Cacophony is an experiment in building a "Decentralized YouTube".  That is, it is meant for sharing videos between users who know about each other ("follow" each other - similar to a "subscription" in other systems) **without any central server or user management system**.
 
-A user can post a video to their channel and those following them will receive a copy.  The original author only needs to handle a fraction of this bandwith cost as their followers help them shoulder the burden of distributing it to their entire follower base.  Additionally, the followers will be able to discover when new videos are posted without any central management system.
+A user can post a video to their channel and those following them will receive a copy.  The original author only needs to handle a fraction of this bandwidth cost as their followers help them shoulder the burden of distributing it to their entire follower base.  Additionally, the followers will be able to discover when new videos are posted without any central management system.
 
 It accomplishes these goals by sitting directly on top of IPFS.
 
+
 ### What is IPFS?
 
-IPFS stands for "InterPlanetary File System" and is provides a way to store and access key-value data (essentially a file name and contents) across a peer-to-peer network, instead of using a centralized data storage host.
+IPFS stands for "InterPlanetary File System" and it provides a way to store and access key-value data (essentially a file name and contents) across a peer-to-peer network, instead of using a centralized data storage host.
 
 More information on IPFS can be found here:  [https://ipfs.tech/](https://ipfs.tech/).
 
-To touch on the most **basic usage**:  If user A and B are both running IPFS nodes on their systems and user A uploads a file, their node will give them a name (technically a _hash_).  User B can then ask their node for the file with that hash and they will receive a copy without any special central server.  They have this capability just by both running the software and being attached to the internet.
+To touch on the most **basic usage**:  If users A and B are both running IPFS nodes on their systems and user A uploads a file, their node will give them a name for that file (technically a _hash_).  User B can then ask their node for the file with that name and they will receive a copy without any special central server.  They have this capability just by both running the software and being attached to the internet.
+
 
 ### What does "Decentralized" mean?
 
@@ -45,9 +37,10 @@ Fundamentally, Cacophony stores 2 kinds of information:
 1. "Leaf" video files:  These are the actual videos being shared and represent the bulk of the data in the system.
 1. "Meta-data" XML files:  These files are small, describing the user and the list of videos they have posted.  They are used to find the videos and their descriptions.
 
-All the meta-data and leaf videos are reachable from the top-level meta-data "root", which is signed by the user's **private key**.  The corresponding **public key** is also how the users are identified, since there is no centralized user management.
+All the meta-data and leaf videos are reachable from the top-level meta-data "root", which is signed by the user's **private key**.  The corresponding **public key** is also how the users are identified, since there is no centralized user management.  See the [appendix for public-private keys](https://github.com/jmdisher/Cacophony/wiki/Introductory-Summary/_edit#public-private-keys) for an explanation of what this means.
 
 [![Basic sketch of user meta-data](img/high-level-data.jpg)](svg/high-level-data.svg)
+
 
 ### How does a follower get the data?
 
@@ -55,11 +48,12 @@ The start of the process is that a follower **resolves the user's public key**. 
 
 From this point, the follower requests a copy of **all of the meta-data**.  Then, it selects a **subset of the videos** and requests a copy of those.
 
-Periodically, Cacophony checks to see if the meta-data root for the user has changed.  If so, it will copy the new meta-data, release the old copies, and select a subset of the videos added to copy.
+Periodically, Cacophony checks to see if the meta-data root for the user has changed.  If so, it will copy the new meta-data, release the old copies, and select a subset of the videos added to copy.  The approach it uses to select the videos will favour the most recent ones.
+
 
 ### Where is the data stored and where does it come from?
 
-**Every Cacophony user is running a copy of IPFS locally**.  The data they have posted or the data they have copied as a follower is stored on their machine in a location managed by the IPFS node software.
+**Every Cacophony user is running a copy of IPFS locally**.  The data they have posted or the data they have copied as a follower is **stored on their machine** in a location managed by the IPFS node software.
 
 When a follower requests a copy of this data, **any node which has a copy can respond**.  This means the original author or any of their followers.  As a result, following a user does quite literally _support_ their content as it allows the follower to shoulder some of their bandwidth burden.
 
@@ -67,13 +61,14 @@ Additionally, since copies of the data can be found on so many different nodes, 
 
 [![Data distributed across followers on the network](img/distributed-replication.jpg)](svg/distributed-replication.svg)
 
+
 ### How does this differ from centralized models?
 
 This purely peer-to-peer approach is very different from how centralized websites work, from the outside, but oddly similar to how they work, from the inside.  In effect, **Cacophony allows that model to be turned inside out**.
 
 In a centralized model, a client requests a resource from a central website but this is really just a gateway into that organization's stored data.  For locality-based performance, but also redundancy and availability reasons, the organization already stores multiple copies of their data around the world.
 
-In a sense, Cacophony resembles how such a system would work if the centralized gateways did not exist and the data replicas were stored on the clients.
+In a sense, Cacophony resembles how such a system would work if the centralized gateways did not exist and the data replicas were stored on the clients.  This is consistent with general peer-to-peer philosophy where all participants are simultaneously servers and clients.
 
 
 ## How do I get started?
@@ -85,6 +80,7 @@ Take a look at the [Getting Started](/jmdisher/Cacophony/wiki/Getting-Started) p
 
 There are a few ways Cacophony or IPFS could be modified in order to increase the load on the system for nefarious purposes.  Cacophony doesn't seek to explicitly stop these but does provide explanations for how they shouldn't benefit an attacker, in the common case.  A few of these concerns are described here.
 
+
 ### Changing IPFS behaviour to not provide data
 
 This is probably the most obvious concern as some **network configurations may trigger this, by accident**.
@@ -93,7 +89,8 @@ In this approach (a traditional sort of _leeching attack_), Cacophony works as n
 
 While the network can typically view follower participants as an _investment_ (provide copies for one user to avoid providing copies to multiple users later), this case would be purely a loss (provide the one set of copies for no later offload benefit).
 
-A user in this situation would also never be able to provide data related to their own channel.
+A user in this situation would also never be able to provide data related to their own channel as there is no difference between data they posted versus data they replicated from someone they are following, from the perspective of IPFS.
+
 
 ### Changing Cacophony behaviour to not cache any data
 
@@ -108,11 +105,13 @@ As this wouldn't benefit the user, it would only be viable as a stand-alone deni
 
 Fundamentally, **Cacophony is an experiment** to observe how systems like IPFS could potentially be used to handle bandwidth-heavy decentralized use-cases.  So, the scalability concerns haven't been studied in great detail as it exists to demonstrate how they may practically manifest.  However, there are a few areas of interest worth mentioning.
 
+
 ### Storage
 
 It isn't yet obvious how to optimally use the storage on each participant's machine to best distribute data replicas across the network.  However, the raw storage capacity of even low-end consumer PCs have a lot of space to work with (typically over 512 GB), **much of which they don't use**.
 
 In terms of what storage each user needs, they would need to store all of their own videos and some subset of the videos from those they follow.
+
 
 ### Bandwidth
 
@@ -120,9 +119,11 @@ It is unknown how well this system will work on a variety of consumer internet c
 
 The main concern is with the number of uploaded copies the original author needs to provide.  Given that each follower also handles some of that burden, this should scale very well (something similar to `O(log(n))`).
 
+
 ### Distributed hash table
 
 The core data structure all IPFS use-cases depend on is the distributed hash table (DHT).  It is unknown how well this data structure scales when populated with **lots of replicas of small files**.  Cacophony is an example use-case to further explore this.
+
 
 ### IPNS
 
@@ -133,6 +134,7 @@ IPNS (full name _InterPlanetary Naming System_) is the system Cacophony uses to 
 
 Cacophony is, at its heart, an experiment and attempt to bolster conversation around **fully peer-to-peer decentralized applications**.  As such, it is more of an evolving tech demo than a traditional user product.  This means that there are ideas for the future to increase both usability but also efficiency and capability.
 
+
 ### Discoverability
 
 Currently, **finding other users on the system is difficult**.  Aside from finding their public key in some other location, where you already know them, the only way users can find each other is via the users recommended by users they are already following.
@@ -141,6 +143,20 @@ There are some [discussions underway related to data model changes](/jmdisher/Ca
 
 [![User C can see B via recommendation, but that is all](img/follow-recommend.jpg)](svg/follow-recommend.svg)
 
+
 ### Cache flexibility
 
-Currently, the **local data cache is fairly rigid** in that it only replicates the followee data it decides it should cache but doesn't allow the user any ability to cache additional data for local use.  This renders the system unable to handle any but the simplest use-cases.  **The plans for version 3.x are largely based around addressing this**.
+Currently, the **local data cache is fairly rigid** in that it only replicates the followee data it decides it should cache but doesn't allow the user any ability to cache additional data for local use.  This renders the system unable to handle any but the simplest use-cases.  **The plans for version 3.0 are largely based around addressing this**.
+
+
+##  Appendix
+
+### Public-private Keys
+
+This document refers to **public keys** and **private keys**.  While this is a complicated topic, only a basic understanding is required to know how they are used by IPFS and Cacophony.
+
+These keys are **produced as a pair**, and are used with **cryptographic signatures**.  These signatures are small pieces of data **created** by applying the private key to a piece of data you want to sign.  Anyone with the public key can use it to **validate** that the signature was applied by the corresponding private key **without** being able to produce the signature, itself, or have any knowledge of the private key.
+
+This usage is common when the creator of a piece of data wants to **prove to others that the data hasn't changed** since they created it.
+
+**Cacophony users** request that IPFS **sign their data** using the private key and their **followers can then look this up and validate it using the public key**.  This is why users are identified by their public keys.
