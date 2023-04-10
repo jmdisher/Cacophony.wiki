@@ -1,6 +1,6 @@
 ### Get IPFS and Cacophony
 
-In order to use Cacophony, you will need an [IPFS node](https://ipfs.io/) ([go-ipfs directy downloads](https://dist.ipfs.io/#go-ipfs)).
+In order to use Cacophony, you will need an [IPFS node](https://ipfs.io/) ([go-ipfs direct downloads](https://dist.ipfs.io/#go-ipfs)).
 
 Download the [latest Cacophony release](https://github.com/jmdisher/Cacophony/releases) and unzip it.
 
@@ -15,11 +15,55 @@ $ ipfs init
 $ ipfs daemon
 ```
 
-It should print a line which looks like `API server listening on /ip4/127.0.0.1/tcp/5001`.  This will be important later.
+It should print a line which looks like `API server listening on /ip4/127.0.0.1/tcp/5001`.  This will be important later (note that 2.1 doesn't require specifying this, if it is this default value).
 
 Note that you need to leave the IPFS daemon running in order to use Cacophony.
 
-### Create Cacophony Channel
+### Cacophony 2.1 Quickstart
+
+The easiest way to get up and running with Cacophony is to use the quickstart mode with all default options (since defaults are correct for most users).
+
+In the directory where you unzipped the Cacophony release, test that it will run correctly with `java -jar Cacophony.jar`.  This should output its options.  Now, you are ready to create the channel.
+
+This command will create a new channel with name "Quick user" (but that is just a demonstration - anything would work there) and will start following the demo channel:
+
+```
+java -jar Cacophony.jar --quickstart --name "Quick user"
+```
+
+After that has run, you can start the interactive server and it will start synchronizing the demo channel's content:
+
+```
+java -jar Cacophony.jar --run
+```
+
+This will print `Cacophony interactive server running: http://127.0.0.1:8000`.  You can now open this in your browser:  [http://127.0.0.1:8000](http://127.0.0.1:8000).
+
+After stopping the server, you can re-start it by re-running the `--run` command, as the channel now already exists.
+
+You are now connected to the Cacophony network!
+
+### Cacophony 2.1 Detailed Options
+
+It it possible to create a channel without setting the name or following the default channel:
+
+```
+java -jar Cacophony.jar --createNewChannel
+```
+
+From here, the `--run` can be used, as above.
+
+If the IPFS API server is listening on a port other than 5001, then set this environment variable to where it is listening:  `CACOPHONY_IPFS_CONNECT="/ip4/127.0.0.1/tcp/5001"`
+
+Cacophony stores information describing the local channel in `~/.cacophony`, by default (note that this is _tiny_ - the actual data storage is managed by IPFS so look at its config to see where it is putting data).  If you want to change this, set this environment variable to the directory you want to use: `CACOPHONY_STORAGE="/path/to/storage"`.
+
+NOTE:  If any of these environment variable overrides are used, they must be used for **ALL commands** (best use a shell script or set these in your shell environment).
+
+# Previous version documentation (pre-2.1)
+
+While these commands generally work in version 2.1, they not commonly used.
+
+### Cacophony 2.0 Channel Creation
 
 In the directory where you unzipped the Cacophony release, test that it will run correctly with `java -jar Cacophony.jar`.  This should output its options.  Now, you are ready to create the channel.
 
@@ -41,7 +85,7 @@ java -jar Cacophony.jar --run
 
 This will print `Cacophony interactive server running: http://127.0.0.1:8000`.  You can now open this in your browser:  [http://127.0.0.1:8000](http://127.0.0.1:8000).
 
-### Follow Demo Channel
+### Follow Demo Channel (for 2.0)
 
 From here, the best way to get started is to follow the demo channel.  Go to [http://127.0.0.1:8000/following.html](http://127.0.0.1:8000/following.html) and enter the demo channel key (`z5AanNVJCxnJ6qSdFeWsMDaivGJPPCVx8jiopn9jK7aUThhuQjhERku`) in the box and click "Check User".
 
