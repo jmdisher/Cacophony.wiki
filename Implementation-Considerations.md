@@ -62,3 +62,20 @@ Additionally, we must consider how most of the IPFS operations fail as a timeout
 Cacophony handles this case by using different timeout thresholds for different operations, as found in [IpfsConnection](https://github.com/jmdisher/Cacophony/blob/master/src/com/jeffdisher/cacophony/logic/IpfsConnection.java).
 
 The main concern here is that a `pin` operation could take a very long time if it is pinning a large piece of data, while it could also take a long time since the data isn't found.  In order to fast-fail the cases where the data isn't found, we typically only attempt a `pin` after successfully looking up the `size` of the data (since we typically need to check it is within limits, anyway).  While this can still fail in the pin due to the data disappearing, this at least allows for a fast-fail detection in the common case.
+
+
+## Followee refresh heuristic
+
+The logic behind how the followee data refresh is done is important and complex enough that it is fully documented within the source code so check there for both the in-depth explanation of how it works but also the physical implementation:  https://github.com/jmdisher/Cacophony/blob/master/src/com/jeffdisher/cacophony/logic/FolloweeRefreshLogic.java
+
+
+## Cache management algorithm
+
+Similarly to the followee refresh logic, the cache logic is complex and important to the core system so it is documented in the source:  https://github.com/jmdisher/Cacophony/blob/master/src/com/jeffdisher/cacophony/logic/CacheAlgorithm.java
+
+
+## Generated Version.java
+
+We want the tag name and commit hash to be shown in the WebUI so we currently generate that in this shell script:  https://github.com/jmdisher/Cacophony/blob/master/src/generate_version_file.sh
+
+This invocation can be seen in the Ant build, here:  https://github.com/jmdisher/Cacophony/blob/9efba22f7c59034f94926d5ce504be2b3aedd42b/build.xml#L45
