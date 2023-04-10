@@ -4,9 +4,11 @@ Basic usage will be printed when starting the program with no arguments (`java -
 
 Common usage pattern is shown below.  These commands assume that any required `IPFS_PATH` variable has been set and that the `ipfs` binary is on your `PATH`.
 
-Cacophony needs an IPFS key so it can publish your updates.  By default, it will use a key named `Cacophony` (attempting to create it, if not found).  If you wish to override this so it will use a different key name, pass that in via the `CACOPHONY_KEY_NAME` environment variable when running the `--createNewChannel` command.
+Cacophony needs an IPFS key so it can publish your updates.  By default, it will use a key named `Cacophony` (attempting to create it, if not found).  This can be overridden by setting the `CACOPHONY_KEY_NAME` environment variable.
 
 Note that, by default, Cacophony will store its own index data in the directory `~/.cacophony`, but this can be overridden by setting the `CACOPHONY_STORAGE` environment variable to point to the desired location.
+
+Cacophony assumes that the local IPFS API server is accessible as `/ip4/127.0.0.1/tcp/5001`.  If this is not the case in your environment, the `CACOPHONY_IPFS_CONNECT` environment variable can be set to change it.
 
 ### Starting IPFS
 
