@@ -43,6 +43,7 @@ After stopping the server, you can re-start it by re-running the `--run` command
 
 You are now connected to the Cacophony network!
 
+
 ### Cacophony 2.1 Detailed Options
 
 It it possible to create a channel without setting the name or following the default channel:
@@ -58,6 +59,16 @@ If the IPFS API server is listening on a port other than 5001, then set this env
 Cacophony stores information describing the local channel in `~/.cacophony`, by default (note that this is _tiny_ - the actual data storage is managed by IPFS so look at its config to see where it is putting data).  If you want to change this, set this environment variable to the directory you want to use: `CACOPHONY_STORAGE="/path/to/storage"`.
 
 NOTE:  If any of these environment variable overrides are used, they must be used for **ALL commands** (best use a shell script or set these in your shell environment).
+
+
+### Publishing a post
+
+Once the interactive server is running, you can access the web interface to publish a new post:  [http://127.0.0.1:8000/publish.html](http://127.0.0.1:8000/publish.html).
+
+From here, you can choose whether or not the post should be just text and a thumbnail (optional), include a video attachment or an audio attachment.  While the thumbnail, video, or audio can be uploaded directly from your computer (assuming you created them using dedicated editing software, for example), it is also possible to user your web cam to directly capture these from within your browser.
+
+NOTE:  Browsers typically create very large video files, as compared to actual video editors (often ~8x the size for the same quality).  Given that you want to **make the files you host as small as possible**, to encourage more followers to keep replicas of more of your files, this generally means that it will make more sense to **use dedicated editor software** when posting a video.  If, however, you have `ffmpeg` installed on your system, Cacophony does provide a processing capability within the browser.  In those cases, change the video bitrate from `256000` to `2500000` and use this processing option to dramatically shrink the file before publishing.  Audio-only posts are generally fine capturing directly from the browser.
+
 
 # Previous version documentation (pre-2.1)
 
