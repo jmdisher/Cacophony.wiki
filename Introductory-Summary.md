@@ -1,4 +1,4 @@
-This document is meant as a high-level jumping-off point into understanding Cacophony.  It assumes some minimal familiarity with IPFS and basic understanding of network software, but nothing in deep detail.  This is written based on the version 2.0 release candidate builds.
+This document is meant as a high-level jumping-off point into understanding Cacophony.  It assumes some minimal familiarity with IPFS and basic understanding of network software, but nothing in deep detail.  This is written based on the version 2.1 release candidate builds.
 
 
 ## What is this?
@@ -8,6 +8,33 @@ Cacophony is an experiment in building a "Decentralized YouTube".  That is, it i
 A user can post a video to their channel and those following them will receive a copy.  The original author only needs to handle a fraction of this bandwidth cost as their followers help them shoulder the burden of distributing it to their entire follower base.  Additionally, the followers will be able to discover when new videos are posted without any central management system.
 
 It accomplishes these goals by sitting directly on top of IPFS.
+
+
+### Goals within scope
+
+These are the goals which were considered within scope to solve within the Cacophony experiment:
+
+* share video/audio/blog content without central storage location
+* have some solution to different resolutions
+* consume content from other users without central user database
+* share content to other users such that the bandwidth cost scales sub-linearly relative to consumer count
+
+
+### Out of scope
+
+These concerns are considered out of scope for Cacophony (at least so far):
+
+* user search
+  * there is no central user database so nowhere to "search"
+  * this more-closely resembles the open internet where some kind of search engine may be useful
+  * users can _recommend_ a channel, which allows for a rudimentary user web
+  * in 3.1, changes to the data model may allow some minimal user discovery
+* content search
+  * there is no central storage location so nowhere to "search"
+  * this more-closely resembles the open internet where some kind of search engine may be useful
+* feedback/discussion capability
+  * the content is owned by the user and is stored as immutable on IPFS so other users can't write to it
+  * in 3.1, changes to the data model may allow the emergence of something akin to a _discussion thread_
 
 
 ### What is IPFS?
