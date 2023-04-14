@@ -22,6 +22,8 @@ $ ipfs init
 $ ipfs daemon &
 ```
 
+Note that you can alternatively use the IPFS desktop application.
+
 Now that you are ready to being using Cacophony, see the corresponding document for usage, based on the version you are using:
 
 * [Version 1.x](https://github.com/jmdisher/Cacophony/wiki/Usage:-Version-1.x)
