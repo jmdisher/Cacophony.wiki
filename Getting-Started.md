@@ -1,12 +1,15 @@
 ### Get IPFS and Cacophony
 
-In order to use Cacophony, you will need an [IPFS node](https://ipfs.io/) ([go-ipfs direct downloads](https://dist.ipfs.io/#go-ipfs)).
+In order to use Cacophony, you will need to run an [IPFS node](https://ipfs.io/) on your local machine.  Either the command-line or desktop node software will be required:
+
+* [command-line kubo server](https://dist.ipfs.io/#go-ipfs)
+* [IPFS desktop application](https://docs.ipfs.tech/install/ipfs-desktop/)
 
 Download the [latest Cacophony release](https://github.com/jmdisher/Cacophony/releases) and unzip it.
 
 Note that Cacophony requires **Java 16** or later.
 
-### Start IPFS
+### Start IPFS (command-line)
 
 Once that is installed or on your `PATH` (or just use the absolute path in these instructions), you will need to init the IPFS storage repository and then start it in daemon mode so that Cacophony can use it.
 
@@ -16,6 +19,12 @@ $ ipfs daemon
 ```
 
 It should print a line which looks like `API server listening on /ip4/127.0.0.1/tcp/5001`.  This will be important later (note that 2.1 doesn't require specifying this, if it is this default value).
+
+Note that you need to leave the IPFS daemon running in order to use Cacophony.
+
+### Start IPFS (desktop application)
+
+If using the desktop application, just start it as you would any other application on your platform.
 
 Note that you need to leave the IPFS daemon running in order to use Cacophony.
 
@@ -65,7 +74,7 @@ NOTE:  If any of these environment variable overrides are used, they must be use
 
 Once the interactive server is running, you can access the web interface to publish a new post:  [http://127.0.0.1:8000/publish.html](http://127.0.0.1:8000/publish.html).
 
-From here, you can choose whether or not the post should be just text and a thumbnail (optional), include a video attachment or an audio attachment.  While the thumbnail, video, or audio can be uploaded directly from your computer (assuming you created them using dedicated editing software, for example), it is also possible to user your web cam to directly capture these from within your browser.
+From here, you can choose whether or not the post should be just text and a thumbnail (optional), include a video attachment or an audio attachment.  While the thumbnail, video, or audio can be uploaded directly from your computer (assuming you created them using dedicated editing software, for example), it is also possible to use your web cam to directly capture these from within your browser.
 
 NOTE:  Browsers typically create very large video files, as compared to actual video editors (often ~8x the size for the same quality).  Given that you want to **make the files you host as small as possible**, to encourage more followers to keep replicas of more of your files, this generally means that it will make more sense to **use dedicated editor software** when posting a video.  If, however, you have `ffmpeg` installed on your system, Cacophony does provide a processing capability within the browser.  In those cases, change the video bitrate from `256000` to `2500000` and use this processing option to dramatically shrink the file before publishing.  Audio-only posts are generally fine capturing directly from the browser.
 
