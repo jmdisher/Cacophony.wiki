@@ -1,4 +1,4 @@
-This document is meant as a high-level jumping-off point into understanding Cacophony.  It assumes some minimal familiarity with IPFS and basic understanding of network software, but nothing in deep detail.  This is written based on the version 2.1 release candidate builds.
+This document is meant as a high-level jumping-off point into understanding Cacophony.  It assumes some minimal familiarity with IPFS and basic understanding of network software, but nothing in deep detail.  This is written based on [the 2.1 release](https://github.com/jmdisher/Cacophony/releases/tag/v2.1).
 
 
 ## What is this?
@@ -35,6 +35,12 @@ These concerns are considered out of scope for Cacophony (at least so far):
 * feedback/discussion capability
   * the content is owned by the user and is stored as immutable on IPFS so other users can't write to it
   * in 3.1, changes to the data model may allow the emergence of something akin to a _discussion thread_
+* access restriction
+  * the assumption is that this is only intended for sharing public content
+  * as their is no central data owner, access restrictions would require a sort of data element encryption, which is out of scope
+* mobile phones and tablets
+  * both IPFS and Cacophony assume that they are running on a full computer.  While modern smart phones easily could run these systems from a hardware perspective, the vendors of these devices have locked them down to the point where this isn't an option
+  * this would likely require a centralized gateway to be constructed
 
 
 ### What is IPFS?
@@ -61,10 +67,10 @@ The [home wiki page also discusses decentralization](/jmdisher/Cacophony/wiki#wh
 
 Fundamentally, Cacophony stores 2 kinds of information:
 
-1. "Leaf" video files:  These are the actual videos being shared and represent the bulk of the data in the system.
-1. "Meta-data" XML files:  These files are small, describing the user and the list of videos they have posted.  They are used to find the videos and their descriptions.
+1. "Leaf" data files:  These are the actual videos, audio clips, or images being shared and represent the bulk of the data in the system.
+1. "Meta-data" XML files:  These files are small, describing the user and the list of videos they have posted.  They are used to find the leaf files and their descriptions.
 
-All the meta-data and leaf videos are reachable from the top-level meta-data "root", which is signed by the user's **private key**.  The corresponding **public key** is also how the users are identified, since there is no centralized user management.  See the [appendix for public-private keys](https://github.com/jmdisher/Cacophony/wiki/Introductory-Summary/_edit#public-private-keys) for an explanation of what this means.
+All the meta-data and leaf files are reachable from the top-level meta-data "root", which is signed by the user's **private key**.  The corresponding **public key** is also how the users are identified, since there is no centralized user management.  See the [appendix for public-private keys](https://github.com/jmdisher/Cacophony/wiki/Introductory-Summary/_edit#public-private-keys) for an explanation of what this means.
 
 [![Basic sketch of user meta-data](img/high-level-data.jpg)](svg/high-level-data.svg)
 
@@ -73,9 +79,9 @@ All the meta-data and leaf videos are reachable from the top-level meta-data "ro
 
 The start of the process is that a follower **resolves the user's public key**.  This will give them the name of the most recent meta-data root file published by the user.
 
-From this point, the follower requests a copy of **all of the meta-data**.  Then, it selects a **subset of the videos** and requests a copy of those.
+From this point, the follower requests a copy of **all of the meta-data**.  Then, it selects a **subset of the user's posts** and requests a copy of the leaf data elements connected to it.
 
-Periodically, Cacophony checks to see if the meta-data root for the user has changed.  If so, it will copy the new meta-data, release the old copies, and select a subset of the videos added to copy.  The approach it uses to select the videos will favour the most recent ones.
+Periodically, Cacophony checks to see if the meta-data root for the user has changed.  If so, it will copy the new meta-data, release the old copies, and select a subset of the posts added to copy (meaning it will request the associated leaf files).  The approach it uses to select the posts will favour the most recent ones.
 
 
 ### Where is the data stored and where does it come from?
@@ -101,11 +107,6 @@ In a sense, Cacophony resembles how such a system would work if the centralized 
 ## How do I get started?
 
 Take a look at the [Getting Started](/jmdisher/Cacophony/wiki/Getting-Started) page to see detailed instructions around how to start using the system.
-
-
-### Is there a mobile version?
-
-No.  Both IPFS and Cacophony assume that they are running on a full computer.  While modern smart phones easily could run these systems, from a hardware perspective, the vendors of these devices have locked them down to the point where this isn't an option.
 
 
 ## What about bad actors?
