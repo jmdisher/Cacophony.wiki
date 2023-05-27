@@ -7,7 +7,8 @@ At a high-level, Cacophony is currently has 3 releases planned:
 * (DONE) **Version 1.0**:  Tech demo of basic functionality
   * (DONE) **Version 1.1**:  IO scheduling improvement
 * (DONE) **Version 2.0**:  Usability and interactive UI
-  * (Release Candidate) **Version 2.1**:  Add some additional commands and improve general usage flow
+  * (DONE) **Version 2.1**:  Add some additional commands and improve general usage flow
+  * (DONE) **Version 2.2**:  De-risk some 3.x support
 * **Version 3.0**:  Multi-channel support and improved cache operations
   * **Version 3.1**:  Updated on-IPFS data model for enhanced discovery
 
@@ -33,33 +34,42 @@ The plan is to preserve the 1.0 command-line functionality for automation purpos
 
 ### Version 2.1
 
-This is currently in release candidate phase:  https://github.com/jmdisher/Cacophony/releases/tag/v2.1-rc1
+This is done (patched as 2.1.1):  https://github.com/jmdisher/Cacophony/releases/tag/v2.1.1
 
 This release is about further improving common usage patterns and stabilizing interfaces to allow common usage idioms and potential plugability of the UI, in the future.  A key goal for this release is to begin looking more broadly to grow the conversation around native peer-to-peer applications on IPFS.
 
 This release also introduced the `--quickstart`, `--editPost`, and `--rebroadcast` commands and removed the `--htmlOutput` command.
 
+### Version 2.2
+
+This is done:  https://github.com/jmdisher/Cacophony/releases/tag/v2.2
+
+This release is mostly about de-risking changes required for 3.x but also has some small improvements.
+
+Note that this is the first version which cannot interpret the data model from version 1.x.  This means that, if you want to update a channel which has only been used with version 1.x, you will need to update to 2.1.1, first.
+
 ## Version 3.0
+
+Pre-releases for this version have begun:  https://github.com/jmdisher/Cacophony/releases/tag/v3.0-pre0
 
 This release has 2 primary goals:
 
 1. Add support for publishing multiple channels from the same installation
 1. Expand cache versatility to allow more flexible followee caching as well as short-term explicit caching and permanent favourites caching
 
-Plans:
+Work still remaining before release candidate:
 
-* re-design local data model serialization strategy
-  * consider adding transactional elements, hooked into higher-level logic
-* create design for multi-channel storage but also "current channel" in the UI, where relevant (arguably only matters for publication)
-* allow late-adding entries to followee cache
-  * this may also make it reasonable to include a "fully lazy" or "lazy and most recent only" caching strategy
-  * make sure that UI can reflect the "not currently cached" state
-* create "explicit" cache for short-term data
-  * this cache is purely transparent to the user, just being used to support corner-cases of the UI
-  * information about uncached users and posts will go through this, using it much as a traditional read-through cache
-  * limit mechanism for this cache still to be defined (probably just another preference)
-* introduce "favourite" capability for a post where the pinned data associated with it will never be purged
-  * create ability to view this favourite cache
+* de-duplicate common JS idioms into utils.js
+* add "channel selection" and "current channel" UI to relevant pages
+* change "republish" to handle multi-channel
+* add "create channel" and "delete channel" UI (probably in server status)
+* release 3.0-pre1
+* add prefs for maximum thumbnail (10 MB), video (1 GB), and audio sizes(100 MB) (in bytes)
+* make sure that non-cached followee elements are correctly displayed as such and can be added to the explicit cache or followee cache
+* replace hard-coded IPFS CIDs in tests with those built from the MockSingleNode helper
+* release 3.0-pre2
+* verify against IPFS 0.20.0
+* release 3.0-rc1
 
 ### Version 3.1
 
