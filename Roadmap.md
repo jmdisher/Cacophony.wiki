@@ -50,7 +50,7 @@ Note that this is the first version which cannot interpret the data model from v
 
 ## Version 3.0
 
-Pre-releases for this version have begun:  https://github.com/jmdisher/Cacophony/releases/tag/v3.0-pre0
+Pre-releases for this version have begun:  https://github.com/jmdisher/Cacophony/releases/tag/v3.0-pre2
 
 This release has 2 primary goals:
 
@@ -59,16 +59,11 @@ This release has 2 primary goals:
 
 Work still remaining before release candidate:
 
-* de-duplicate common JS idioms into utils.js
-* add "channel selection" and "current channel" UI to relevant pages
-* change "republish" to handle multi-channel
-* add "create channel" and "delete channel" UI (probably in server status)
-* release 3.0-pre1
-* add prefs for maximum thumbnail (10 MB), video (1 GB), and audio sizes(100 MB) (in bytes)
-* make sure that non-cached followee elements are correctly displayed as such and can be added to the explicit cache or followee cache
-* replace hard-coded IPFS CIDs in tests with those built from the MockSingleNode helper
-* release 3.0-pre2
 * verify against IPFS 0.20.0
+* change explicit cache from read-through to cache-aside
+* expand description editor size (description field)
+* recommended user UI should use the explicit cache to show users
+* fix recommendation "start recommending" filter when changing users
 * release 3.0-rc1
 
 ### Version 3.1
