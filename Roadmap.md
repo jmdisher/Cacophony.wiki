@@ -50,21 +50,12 @@ Note that this is the first version which cannot interpret the data model from v
 
 ## Version 3.0
 
-Pre-releases for this version have begun:  https://github.com/jmdisher/Cacophony/releases/tag/v3.0-pre2
+A release candidate for this version are now available:  https://github.com/jmdisher/Cacophony/releases/tag/v3.0-rc1
 
 This release has 2 primary goals:
 
 1. Add support for publishing multiple channels from the same installation
 1. Expand cache versatility to allow more flexible followee caching as well as short-term explicit caching and permanent favourites caching
-
-Work still remaining before release candidate:
-
-* verify against IPFS 0.20.0
-* change explicit cache from read-through to cache-aside
-* expand description editor size (description field)
-* recommended user UI should use the explicit cache to show users
-* fix recommendation "start recommending" filter when changing users
-* release 3.0-rc1
 
 ### Version 3.1
 
@@ -85,3 +76,4 @@ Beyond version 3.1, there are no concrete plans.  Some ideas in the brainstormin
 * Encryption:  Given that all the data is currently public, which may not be desired, it may be convenient to support internal encryption/decryption of specific channels (assuming the decryption key was communicated some other way).
 * Improved support for quasi-centralized gateways:  While the core of Cacophony is decentralized, gateways which curate selected data for specific communities or provide the hosting capabilities to mobile users will likely eventually be of interest.  It may be useful for this reference implementation to offer basic support for these use-cases.
 * Should we create a JavaFX entry-point and build in order to side-step the Java dependency?
+* Create a "lite" version of Cacophony which can be purely hosted directly from IPFS, without any persistent process.  This would be limited in what it could do but could at least allow navigating the system and maybe some simple blogging
