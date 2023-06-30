@@ -9,6 +9,31 @@ Download the [latest Cacophony release](https://github.com/jmdisher/Cacophony/re
 
 Note that Cacophony requires **Java 16** or later.
 
+### Start IPFS
+
+If using the desktop client, you should just need to double-click it.  If using the command-line client, you will need to initialize the storage, first:
+
+```
+$ ipfs init
+$ ipfs daemon
+```
+
+In order to use Cacophony, you will need one of these running (for others to discover your content, IPFS will still need to run, even thought Cacophony only needs to run once every 24 hours).
+
+### Start Cacophony
+
+From the directory where you unzipped Cacophony, you will need to run this command:
+
+```
+java -Xmx32m -jar Cacophony.jar --run
+```
+
+This will start the interactive Cacophony server and you can begin using it:  http://127.0.0.1:8000/
+
+An easy way to start viewing content is to follow the demo channel:  http://127.0.0.1:8000/following.html?queryKey=z5AanNVJCxnJ6qSdFeWsMDaivGJPPCVx8jiopn9jK7aUThhuQjhERku
+
+# Older versions (pre-3.0)
+
 ### Start IPFS (command-line)
 
 Once that is installed or on your `PATH` (or just use the absolute path in these instructions), you will need to init the IPFS storage repository and then start it in daemon mode so that Cacophony can use it.
