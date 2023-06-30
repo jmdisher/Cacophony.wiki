@@ -9,8 +9,10 @@ At a high-level, Cacophony is currently has 3 releases planned:
 * (DONE) **Version 2.0**:  Usability and interactive UI
   * (DONE) **Version 2.1**:  Add some additional commands and improve general usage flow
   * (DONE) **Version 2.2**:  De-risk some 3.x support
-* **Version 3.0**:  Multi-channel support and improved cache operations
-  * **Version 3.1**:  Updated on-IPFS data model for enhanced discovery
+* (DONE) **Version 3.0**:  Multi-channel support and improved cache operations
+  * **Version 3.1**:  Support reading on-IPFS data model v2
+* **Version 4.0**:  Switch to on-IPFS data model v2 and basic support for posting/showing replies and discussion threads
+  * **Version 4.1**:  Improved UI incremental loading and add more complex discussion tree view(s)
 
 ## Version 1.0
 
@@ -50,7 +52,7 @@ Note that this is the first version which cannot interpret the data model from v
 
 ## Version 3.0
 
-A release candidate for this version are now available:  https://github.com/jmdisher/Cacophony/releases/tag/v3.0-rc1
+This is done:  https://github.com/jmdisher/Cacophony/releases/tag/v3.0
 
 This release has 2 primary goals:
 
@@ -59,20 +61,30 @@ This release has 2 primary goals:
 
 ### Version 3.1
 
-This version is primarily about the introduction of a new on-IPFS data model to allow for better user discovery, further types of interaction, and expanded file attachment interpretations.  The on-IPFS data model changes will require some discussion before proceeding with these.
+This version is primarily about the introduction of a new on-IPFS data model to allow for better user discovery, further types of interaction, and expanded file attachment interpretations.  The on-IPFS data model changes will require some discussion before proceeding with these.  While the new features won't yet be enabled, support for reading the new data will be.
 
 Sketch plans:
 
 * "replyTo" support in data model
-* updated "attachment" interpretation strategy
-  * should we interpret octet-stream (and other unknown MIME) data as just "attachments"?
+* extensible record types
+* extensible description
+* extensible root index
+
+## Version 4.0
+
+Switch to on-IPFS data model v2 and basic support for posting/showing replies and discussion threads.
+
+### Version 4.1
+
+Improved UI incremental loading and add more complex discussion tree view(s).
+
 
 # Future?
 
-Beyond version 3.1, there are no concrete plans.  Some ideas in the brainstorming pile are:
+Beyond version 4.1, there are no concrete plans.  Some ideas in the brainstorming pile are:
 
 * Pluggable web UI:  Allow third-party web interfaces to be created, depending only on the Cacophony server's interface to maintain compatibility.  This is because those with front-end development talents and systems-level development talents rarely overlap so decoupling the project allows these concerns to be managed completely independently.
-* Different kinds of content:  Cacophony could be trivially expanded from a video channel into web logging, image publications, general data distribution, etc.  The only limitation is deciding how to differentiate between them and present them appropriately.
+* Different kinds of content:  New kinds of record extensions for file distribution, web logging (although this is already basically supported), photo albums, etc.
 * Encryption:  Given that all the data is currently public, which may not be desired, it may be convenient to support internal encryption/decryption of specific channels (assuming the decryption key was communicated some other way).
 * Improved support for quasi-centralized gateways:  While the core of Cacophony is decentralized, gateways which curate selected data for specific communities or provide the hosting capabilities to mobile users will likely eventually be of interest.  It may be useful for this reference implementation to offer basic support for these use-cases.
 * Should we create a JavaFX entry-point and build in order to side-step the Java dependency?
