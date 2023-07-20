@@ -10,7 +10,7 @@ At a high-level, Cacophony is currently has 3 releases planned:
   * (DONE) **Version 2.1**:  Add some additional commands and improve general usage flow
   * (DONE) **Version 2.2**:  De-risk some 3.x support
 * (DONE) **Version 3.0**:  Multi-channel support and improved cache operations
-  * **Version 3.1**:  Support reading on-IPFS data model v2
+  * (DONE) **Version 3.1**:  Support reading on-IPFS data model v2
 * **Version 4.0**:  Switch to on-IPFS data model v2 and basic support for posting/showing replies and discussion threads
   * **Version 4.1**:  Improved UI incremental loading and add more complex discussion tree view(s)
 
@@ -61,14 +61,9 @@ This release has 2 primary goals:
 
 ### Version 3.1
 
-This version is primarily about the introduction of a new on-IPFS data model to allow for better user discovery, further types of interaction, and expanded file attachment interpretations.  The on-IPFS data model changes will require some discussion before proceeding with these.  While the new features won't yet be enabled, support for reading the new data will be.
+This is done:  https://github.com/jmdisher/Cacophony/releases/tag/v3.1
 
-Sketch plans:
-
-* "replyTo" support in data model
-* extensible record types
-* extensible description
-* extensible root index
+This version is intended to be a bridge between version 1 and version 2 of the on-IPFS Cacophony network data model.  This version will still write version 1 but will be able to read both versions.  Hence, switching to these version is recommended since it allows for that versatility, going forward.
 
 ## Version 4.0
 
