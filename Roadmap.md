@@ -11,7 +11,7 @@ At a high-level, Cacophony is currently has 3 releases planned:
   * (DONE) **Version 2.2**:  De-risk some 3.x support
 * (DONE) **Version 3.0**:  Multi-channel support and improved cache operations
   * (DONE) **Version 3.1**:  Support reading on-IPFS data model v2
-* **Version 4.0**:  Switch to on-IPFS data model v2 and basic support for posting/showing replies and discussion threads
+* (DONE) **Version 4.0**:  Switch to on-IPFS data model v2 and basic support for posting/showing replies and discussion threads
   * **Version 4.1**:  Improved UI incremental loading and add more complex discussion tree view(s)
 
 ## Version 1.0
@@ -67,11 +67,13 @@ This version is intended to be a bridge between version 1 and version 2 of the o
 
 ## Version 4.0
 
+This is done:  https://github.com/jmdisher/Cacophony/releases/tag/v4.0
+
 Switch to on-IPFS data model v2 and basic support for posting/showing replies and discussion threads.
 
 ### Version 4.1
 
-Improved UI incremental loading and add more complex discussion tree view(s).
+Complete UI re-work around emergent usage patterns and generalized on-IPFS pinning/loading heuristics.
 
 
 # Future?
