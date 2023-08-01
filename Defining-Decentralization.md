@@ -19,6 +19,8 @@ Before we get started, another term used in this document is **source of truth**
 
 All the data and user management is controlled and owned by a single central authority.
 
+[![Client-server System](img/client-server.jpeg)](svg/client-server.svg)
+
 **Examples**:
 
 * Most websites operating today
@@ -44,6 +46,8 @@ All the data and user management is controlled and owned by a single central aut
 # Federated Systems
 
 These systems typically operate much like client-server systems, except that there isn't a single authority, but many.  These servers communicate via the protocol which defines the federation but are otherwise independent.
+
+[![Federated System](img/federated-servers.jpeg)](svg/federated-servers.svg)
 
 **Examples**:
 
@@ -72,6 +76,8 @@ These systems typically operate much like client-server systems, except that the
 
 These systems may present themselves to users as traditional client-server systems but, if they are made correctly, are not associated with any particular server instance and any user could theoretically interact with the application, themselves.
 
+[![Blockchain-based System](img/blockchain-mediated.jpeg)](svg/blockchain-mediated.svg)
+
 **Examples**:
 
 * BitCoin
@@ -99,6 +105,8 @@ These systems may present themselves to users as traditional client-server syste
 # Peer-to-peer Systems
 
 These are systems which have no notion of the distinction between _server_ and _client_, treating them both as merely _nodes_ on the network.  While the bootstrapping of these networks typically has a quasi-centralized shape, there is nothing special about the _bootstrap nodes_ other than they are likely to be online.
+
+[![Peer-to-peer System](img/peer-to-peer.jpeg)](svg/peer-to-peer.svg)
 
 **Examples**:
 
