@@ -12,7 +12,17 @@ Some related ideas will also be discussed:
 * Decentralized versus distributed
 * "Decentral-washing"
 
-Before we get started, another term used in this document is **source of truth**:  This is the data that an application actually relies on reading and updating as part of its normal operation.  This is as opposed to a **cache** (which is a partial subset of the source of truth used for optimization) or a **projection** (which is a read-only interpretation of the source of truth to speed up or simplify its interpretation).
+|Key criteria in examination|Definition|
+|-|-|
+|Source of truth|This is the data that an application actually relies on reading and updating as part of its normal operation.  This is as opposed to a **cache** (which is a partial subset of the source of truth used for optimization) or a **projection** (which is a read-only interpretation of the source of truth to speed up or simplify its interpretation)|
+|Performance concerns|Points related to realistic performance of an application built using this design (in pure response time for read or write operations) as well as its scalability (describing the impact a large number of concurrent users would have on this performance)|
+|Cost to operate|The cost to operate an application using such a design, considering per-user or per-installation cost as well as the cost of running the entire system|
+|Design complexity|The difficulty in up-front design of such a system|
+|Application flexibility|What kinds of limits a given design puts on the kinds of practical applications the design has|
+|Reliability to users|How safe the assumption that "what works today will work tomorrow" is for the system's users|
+|System stability|How the system degrades when there are problems|
+|Censorship concerns|Notes around what control the application provider or external political authorities have over what the users of a system can do or what information can be transmitted|
+|Monetization opportunities|Opportunities for an application provider, or potentially a user, to derive monetary income from the system|
 
 
 # Centralized client-server systems
@@ -27,20 +37,20 @@ All the data and user management is controlled and owned by a single central aut
 
 **Source of truth**:  Single-owner data centre.
 
-**Censorship concerns**:  Highly censored by both the central authority as well as political authorities in both server and client geographies.
-
 **Pros**:
 
-* Simple to design and can be changed at any point (although this may disrupt clients)
-* Easily monetized by the central authority as they have control over the users and, typically, ownership of their data or means of productivity
-* Performance is usually good as the central authority controls the entire system and is only bound by what can be done in a data centre and what bandwidth latency characteristics define the network between the server and client devices
+* **Performance concerns**:  Performance is usually good as the central authority controls the entire system and is only bound by what can be done in a data centre and what bandwidth latency characteristics define the network between the server and client devices
+* **Design complexity**:  Little up-front design required (although local data migration may be required)
+* **Application flexibility**:  Simple to design and can be changed at any point (although this may disrupt clients)
+* **Monetization opportunities**:  Easily monetized by the central authority as they have control over the users and, typically, ownership of their data or means of productivity
 
 **Cons**:
 
-* Quite expensive to operate (not feasible for most non-commercial use-cases)
-* Changes to offering/pricing can make this a risk to the clients (lock-in)
-* The client has no control over security of their data or user credentials
-* Any problem in the system typically brings down or disrupts the system for all users
+* **Cost to operate**:  Quite expensive to operate non-trivial applications (not feasible for most non-commercial use-cases, especially when operated at scale)
+* **Reliability to users**:  Changes to offering/pricing can make this a risk to the clients (lock-in)
+* **Reliability to users**:  The client has no control over security of their data or user credentials
+* **System stability**:  Any problem in the system typically brings down or disrupts the system for all users
+* **Censorship concerns**:  Highly censored by both the central authority as well as political authorities in both server and client geographies
 
 
 # Federated Systems
@@ -57,19 +67,19 @@ These systems typically operate much like client-server systems, except that the
 
 **Source of truth**:  Sharded across federation (minimal/no overlap/redundancy).
 
-**Censorship concerns**:  Each server could be censored by both the central authority as well as political authorities in their geographies, but none apply to the entire network.
-
 **Pros**:
 
-* Typically fairly cheap to operate (highly feasible for home users and non-commercial interests)
-* A single failing server has no impact on the other users
-* Individual clients aren't locked-in to a single server or service provider
+* **Performance concerns**:  Generally performs well within each server, although cross-server varies by application
+* **Cost to operate**:  Typically fairly cheap to operate individual servers (usually feasible for home users and non-commercial interests)
+* **Reliability to users**:  Individual clients aren't locked-in to a single server or service provider
+* **System stability**:  A single failing server has no impact on the users of other servers
+* **Censorship concerns**:  Each server could be censored by both the central authority as well as political authorities in their geographies, but none apply to the entire network
 
 **Cons**:
 
-* More complicated to design
-* Typically very rigid in what they are meant to accomplish
-* At risk of "embrace, extend, extinguish" by large players entering the federation
+* **Design complexity**:  More complicated to design
+* **Application flexibility**:  Typically very rigid in what they are meant to accomplish
+* **Reliability to users**:  At risk of "embrace, extend, extinguish" by large players entering the federation
 
 
 # Blockchain-based Systems
@@ -81,25 +91,25 @@ These systems may present themselves to users as traditional client-server syste
 **Examples**:
 
 * BitCoin
-* Ethereum (or other)-based DAO (Decentralized Autonomous Organizations)
+* Ethereum (or other)-based DAO (Decentralized Autonomous Organization)
 
 **Source of truth**:  The blockchain.
 
-**Censorship concerns**:  Censoring data on a public blockchain is generally considered impossible.
-
 **Pros**:
 
-* There is no single server to fail, so long as the network is stable
-* All clients maintain complete control of their identity and on-chain assets (if made correctly)
-* Monetization by the original creator, and sometimes even users, is theoretically possible
-* In many cases, the system cannot be changed so clients can depend on it operating forever
+* **Reliability to users**:  All clients maintain complete control of their identity and on-chain assets (if made correctly)
+* **Reliability to users**:  In many cases, the system cannot be changed so clients can depend on it operating forever
+* **System stability**:  There is no single server to fail, so long as the network is stable
+* **Monetization opportunities**:  Monetization by the original creator, and sometimes even users, is theoretically possible
+* **Censorship concerns**:  Censoring data on a public blockchain is generally considered impossible
 
 **Cons**:
 
-* Incredibly expensive to operate (in some cases, rivaling the value of some nations' GDP)
-* Unsolvable scaling difficulties shared by all users
-* Generally completely inflexible, once deployed
-* Very narrow use-cases
+* **Performance concerns**:  Single transaction round-trip is slow, expensive, and may have complex consistency characteristics
+* **Performance concerns**:  Unsolvable scaling difficulties shared by all users
+* **Cost to operate**:  While single node cost is generally comparable to a single application server, network consensus is typically expensive to operate (in some cases, rivaling the value of some nations' GDP) so deploying new networks is rarely feasible
+* **Design complexity**:  Generally completely inflexible, once deployed
+* **Application flexibility**:  Narrow use-cases restricted to mostly on-chain problem spaces
 
 
 # Peer-to-peer Systems
@@ -115,19 +125,18 @@ These are systems which have no notion of the distinction between _server_ and _
 
 **Source of truth**:  Sharded across the nodes (typically with some overlap/redundancy).
 
-**Censorship concerns**:  Each node could be censored by both the central authority as well as political authorities in their geographies, but none apply to the entire network.
-
 **Pros**:
 
-* Typically fairly cheap to operate (highly feasible for home users and non-commercial interests)
-* A single failing node has no impact on the rest of the network
-* Typically able to scale up cheaply due to _scatter-gather_ nature of data
+* **Performance concerns**:  Typically able to scale up cheaply due to _scatter-gather_ nature of data
+* **Cost to operate**:  Typically fairly cheap to operate single nodes (highly feasible for home users and non-commercial interests)
+* **System stability**:  A single failing node has no impact on the rest of the network
+* **Censorship concerns**:  Each node could be censored by both their operators as well as political authorities in their geographies, but none apply to the entire network
 
 **Cons**:
 
-* More complicated to design
-* Typically very rigid in what they are meant to accomplish
-* Monetization options are typically highly limited
+* **Design complexity**:  More complicated to design
+* **Application flexibility**:  Typically very rigid in what they are meant to accomplish
+* **Monetization opportunities**:  Monetization options are typically highly limited
 
 
 ***
