@@ -69,9 +69,22 @@ The main concern here is that a `pin` operation could take a very long time if i
 The logic behind how the followee data refresh is done is important and complex enough that it is fully documented within the source code so check there for both the in-depth explanation of how it works but also the physical implementation:  https://github.com/jmdisher/Cacophony/blob/master/src/com/jeffdisher/cacophony/logic/FolloweeRefreshLogic.java
 
 
-## Cache management algorithm
+## Followee cache management algorithm
 
 Similarly to the followee refresh logic, the cache logic is complex and important to the core system so it is documented in the source:  https://github.com/jmdisher/Cacophony/blob/master/src/com/jeffdisher/cacophony/logic/CacheAlgorithm.java
+
+
+## Explicit cache
+
+While Cacophony will automatically cache recent data from users you are following, it also needs to be able to cache locally the data requested for one-off look-ups of users and posts.  This is done using a mechanism called the `explicit cache`.
+
+[![Explicit cache for posts](img/explicit-record.jpeg)](svg/explicit-record.svg)
+
+The data cached for an explicitly loaded post (from a user not followed or from a non-cached followee post) is what one might expect:  The post meta-data, the thumbnail, and the video.
+
+[![Explicit cache for users](img/explicit-user.jpeg)](svg/explicit-user.svg)
+
+The data cached for an explicitly loaded user (not a home user or a followee) is a bit different.  This is the data required to navigate information which describes and connects them, but not what they have posted:  Root, description, and recommendation meta-data and their user pic.
 
 
 ## Generated Version.java
