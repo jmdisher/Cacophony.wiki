@@ -1,43 +1,41 @@
 Since Cacophony doesn't assume that there is any central server which owns all the data, each channel can be viewed as an independent data owner.  That is, each channel is the _central server_ for its own content.
 
-However, as this would punish large channels for being popular and would cause data availability problems if they were ever offline, Cacophony instead relies on the followers of a channel to shoulder some of that burden for the channel, providing both some of the request servicing capability and also data availability redundancy which a popular channel would need.
+However, as this would punish large channels for being popular and would cause data availability problems if they were ever offline, Cacophony instead **relies on the followers of a channel to shoulder some of that burden** for the channel, providing both some of the request servicing capability and also data availability redundancy which a popular channel would need.
 
-This means that a Cacophony user is always seeing data from their own cache of the data from the channels they follow and that other followers may be served from this same cache.
+This means that a Cacophony user is **always seeing data from their own cache** of the data from the channels they follow and that other followers may be served from this same cache.
 
-## Illustration
+## Followee Replicas
 
 We will use a sequence of diagrams to describe this relationship.
 
-To being with, consider a channel with a single post in its stream (all other meta-data has been combined as "meta-data", for simplicity - 0 to make the version clearer).
+To begin with, consider a channel hosting 2 posts ("Element 0" and "Element 1" - both with thumbnails and one with a video attachment).
 
-[![An author and a follower](img/inter-channel0.jpg)](svg/inter-channel0.svg)
+The first user to start following them will request a copy of all of this data from the author so it can always view it locally.
 
-The first channel to start following them (called "Follower 0") will request a copy of all of this data from the author so it can always view it locally.
+[![An author and a follower](img/followee-spread0.jpeg)](svg/followee-spread0.svg)
 
-[![An author and 2 followers](img/inter-channel1.jpg)](svg/inter-channel1.svg)
+The second user to start following them will request a copy of this data, as well, but it can now receive the data from both the author and the old follower.
 
-The second channel to start following them (called "Follower 1") will request a copy of this data, as well, but it can now receive the data from both the author and Follower 0.
+[![An author and 2 followers](img/followee-spread1.jpeg)](svg/followee-spread1.svg)
 
 This means that an increased follower count will increase the load on the author, but sub-linearly.  Additionally, the more followers a channel has, the more redundancy it has in the network, meaning the author's content is still accessible, even if they are temporarily offline.
 
-So, what happens when the author makes a new post?  Do the followers need full copies of all the data the author is providing?
+## Do followees cache everything?
 
-This diagram shows what could happen in that situation:  The author makes a new post ("Element 1"), thus causing the update to its meta-data ("Meta-data1") to be published so the other followers can see the new content.  They will replicate this content (each getting some of the data from the author and some potentially from each other, depending on network topology and timing) but this diagram shows some consequences which can arise from doing this.
+Another point of scalability for this system is that only the author always hosts all of their own content.  Followees cache a more restricted set.  This includes the root node and other top-level meta-data documents.  When looking at the list of actual _posts_ (`CacophonyRecord` instances), a followee is currently set to cache all the post XML data (which is typically only a few KiB per post) and a random subset of the thumbnails and videos attached to these (as these can easily be very large).
 
-[![New updates split over the network](img/inter-channel2.jpg)](svg/inter-channel2.svg)
+[![What a followee caches](img/followee-fetch.jpeg)](svg/followee-fetch.svg)
 
-There is a lot happening in the above diagram so lets break it down:
+This "random subset" is constructed to favour the most recent posts, when first fetching data and when fetching updates.  Additionally, then the user's "followee cache" becomes full, video and thumbnail data will be randomly evicted.  When combined, and applied to the entire network, these 2 heuristics result in a selection where redundant copies of all data elements become more likely as more followers replicate the data but redundant copies of the most recent entries are incredibly likely, even with very few followers.
 
-* "faded" boxes represent data elements a given node knows about but does not have cached locally
-* author has made a new post with both 720p and 1080p versions, thus causing it to create "Meta-data1" and publish this
-* Follower 1 sees the update but only wants the 720p version of files, as it wants to save local space
-* Follower 1 additionally decides to purge all the data from Element 0 in order to keep its cache small
-* Follower 2 sees the update but only wants the 1080p version, as it has no interest in caching small files
+This results in a statistically likely availability of data, proportional to how likely it is to be requested:
+
+* Popular channels will have more requests but also more followers
+* Recent posts are more likely to have more requests but will always have lots of replicas
 
 The consequences of these decisions (which files to cache and how much space to reserve for this cache) has the following design and practical consequences:
 
 * All meta-data files reachable from the author's published index are always cached by all followers.  This is because these are typically small and are needed by all followers in order to make decisions
-* Providing too many video sizes or encodings can split the utility of your followers since they will only cache what they are interested in, thus splitting this potential redundancy across many different data options
 * It is perfectly acceptable for a follower node to tightly restrict how much data it wants to cache in its local node.  This may be because they have configured as small cache or because they are following lots of channels and they all share this cache
 * Ensuring a tighter video compression will result in smaller file sizes, limiting the cache pressure which your data applies to your followers, thus reducing the likelihood of cache eviction
 * The author always keeps a copy of all of its reachable data (everything except for deleted files or old versions of meta-data files)
