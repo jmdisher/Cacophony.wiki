@@ -72,7 +72,7 @@ Fundamentally, Cacophony stores 2 kinds of information:
 
 All the meta-data and leaf files are reachable from the top-level meta-data "root", which is signed by the user's **private key**.  The corresponding **public key** is also how the users are identified, since there is no centralized user management.  See the [appendix for public-private keys](https://github.com/jmdisher/Cacophony/wiki/Introductory-Summary/_edit#public-private-keys) for an explanation of what this means.
 
-[![Basic sketch of user meta-data](img/high-level-data.jpg)](svg/high-level-data.svg)
+![Basic sketch of user meta-data](img/high-level-data.jpg)
 
 
 ### How does a follower get the data?
@@ -92,7 +92,7 @@ When a follower requests a copy of this data, **any node which has a copy can re
 
 Additionally, since copies of the data can be found on so many different nodes, it means that any one of them (even the author) being offline doesn't mean that the data is inaccessible.  **The more followers they have, the more redundant copies exist across the internet**.
 
-[![Data distributed across followers on the network](img/distributed-replication.jpg)](svg/distributed-replication.svg)
+![Data distributed across followers on the network](img/distributed-replication.jpg)
 
 
 ### How does this differ from centralized models?
@@ -174,7 +174,7 @@ Currently, **finding other users on the system is difficult**.  Aside from findi
 
 There are some [discussions underway related to data model changes](/jmdisher/Cacophony/discussions/3) which may allow for more complex data references within the user meta-data, allowing for easier user **discovery and more complex interactions**, directly within the decentralized data model.
 
-[![User C can see B via recommendation, but that is all](img/follow-recommend.jpg)](svg/follow-recommend.svg)
+![User C can see B via recommendation, but that is all](img/follow-recommend.jpg)
 
 
 ### Cache flexibility

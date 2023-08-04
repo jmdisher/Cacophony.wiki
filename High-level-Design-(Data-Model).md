@@ -2,7 +2,7 @@ This page describes the on-IPFS data model.
 
 This diagram shows an example of the layout of data for a typical small channel:
 
-[![High-level data model diagram](img/data-model.jpeg)](svg/data-model.svg)
+![High-level data model diagram](img/data-model.jpeg)
 
 In this diagram, you can see the XML meta-data elements in blue, which make up the core of the data model.
 

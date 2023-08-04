@@ -12,11 +12,11 @@ To begin with, consider a channel hosting 2 posts ("Element 0" and "Element 1" -
 
 The first user to start following them will request a copy of all of this data from the author so it can always view it locally.
 
-[![An author and a follower](img/followee-spread0.jpeg)](svg/followee-spread0.svg)
+![An author and a follower](img/followee-spread0.jpeg)
 
 The second user to start following them will request a copy of this data, as well, but it can now receive the data from both the author and the old follower.
 
-[![An author and 2 followers](img/followee-spread1.jpeg)](svg/followee-spread1.svg)
+![An author and 2 followers](img/followee-spread1.jpeg)
 
 This means that an increased follower count will increase the load on the author, but sub-linearly.  Additionally, the more followers a channel has, the more redundancy it has in the network, meaning the author's content is still accessible, even if they are temporarily offline.
 
@@ -24,7 +24,7 @@ This means that an increased follower count will increase the load on the author
 
 Another point of scalability for this system is that only the author always hosts all of their own content.  Followees cache a more restricted set.  This includes the root node and other top-level meta-data documents.  When looking at the list of actual _posts_ (`CacophonyRecord` instances), a followee is currently set to cache all the post XML data (which is typically only a few KiB per post) and a random subset of the thumbnails and videos attached to these (as these can easily be very large).
 
-[![What a followee caches](img/followee-fetch.jpeg)](svg/followee-fetch.svg)
+![What a followee caches](img/followee-fetch.jpeg)
 
 This "random subset" is constructed to favour the most recent posts, when first fetching data and when fetching updates.  Additionally, then the user's "followee cache" becomes full, video and thumbnail data will be randomly evicted.  When combined, and applied to the entire network, these 2 heuristics result in a selection where redundant copies of all data elements become more likely as more followers replicate the data but redundant copies of the most recent entries are incredibly likely, even with very few followers.
 
