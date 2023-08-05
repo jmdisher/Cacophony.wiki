@@ -11,6 +11,7 @@ Some related ideas will also be discussed:
 
 * Decentralized versus distributed
 * "Decentral-washing"
+* Cacophony
 
 |Key criteria in examination|Definition|
 |-|-|
@@ -159,3 +160,12 @@ This term is sometimes applied to systems which are fully centralized client-ser
 These systems are either using a private blockchain for some part of their system's logic or may use a private IPFS swarm as a database but their source of truth is typically still controlled by a single authority and is usually not visible to external users.
 
 Another common example of this is a system which uses completely traditional client-server data and application logic but mentions something about "backing-up" on a public blockchain or peer-to-peer storage system.  These systems don't rely on these external systems and usually don't update them correctly or consistently.  If you were to remove the _decentralized_ components, the system would work exactly the same way, typically at a lower cost.
+
+
+## Cacophony
+
+Cacophony aims to be purely peer-to-peer in design.  You run the node software locally, which relies on a local IPFS node, and serves its interface on the loopback IP address.
+
+Your data and channel identity (private key) remain on your local system, with data replicas served to follower users via the IPFS peer-to-peer network.
+
+There is no central authority and you are in direct personal control over your content and experience.
