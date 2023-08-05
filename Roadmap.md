@@ -12,7 +12,7 @@ At a high-level, Cacophony is currently has 3 releases planned:
 * (DONE) **Version 3.0**:  Multi-channel support and improved cache operations
   * (DONE) **Version 3.1**:  Support reading on-IPFS data model v2
 * (DONE) **Version 4.0**:  Switch to on-IPFS data model v2 and basic support for posting/showing replies and discussion threads
-  * **Version 4.1**:  Improved UI incremental loading and add more complex discussion tree view(s)
+  * **Version 4.1**:  Rebuilt UI from the top-down to better reflect common use-cases
 
 ## Version 1.0
 
@@ -73,7 +73,20 @@ Switch to on-IPFS data model v2 and basic support for posting/showing replies an
 
 ### Version 4.1
 
-Complete UI re-work around emergent usage patterns and generalized on-IPFS pinning/loading heuristics.
+Cacophony, so far, has evolved from a system which was designed to demonstrate that this kind of peer-to-peer data model can be used to solve a real problem.  This worked, but resulted in a front-end user interface which was constructed in a more "bottom-up" fashion:  "What UI can be built on top of these commands?" as opposed to "How do we adapt/replace the commands to better reflect the UI needs?".
+
+As a result, the plan is to completely rebuild the UI, effectively from scratch, to address specific usage patterns.
+
+Additionally, there are plans to change the local data to better reflect more flexible data loading patterns.
+
+Ideas in plan:
+
+* Disable static content caching
+* Allow for more ad-hoc data caching descriptions in storage
+* Create a "CID blacklist" mechanism
+* Replace most "index list" REST end-points with WebSockets (mostly a testing change and de-duplication)
+* Create a "discussion tree" view
+* Automatically fetch meta-data elements (and probably thumbnails) when navigating non-cached users, only asking for confirmation when fetching large video/audio leaf elements
 
 
 # Future?
