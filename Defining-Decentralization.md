@@ -15,10 +15,10 @@ Some related ideas will also be discussed:
 |Key criteria in examination|Definition|
 |-|-|
 |Source of truth|This is the data that an application actually relies on reading and updating as part of its normal operation.  This is as opposed to a **cache** (which is a partial subset of the source of truth used for optimization) or a **projection** (which is a read-only interpretation of the source of truth to speed up or simplify its interpretation)|
-|Performance concerns|Points related to realistic performance of an application built using this design (in pure response time for read or write operations) as well as its scalability (describing the impact a large number of concurrent users would have on this performance)|
+|Performance concerns|Points related to realistic performance of an application built using this design (in pure **response time** for read or write operations) as well as its scalability (describing the impact a large **number of concurrent users** would have on this performance)|
 |Cost to operate|The cost to operate an application using such a design, considering per-user or per-installation cost as well as the cost of running the entire system|
 |Design complexity|The difficulty in up-front design of such a system|
-|Application flexibility|What kinds of limits a given design puts on the kinds of practical applications the design has|
+|Application flexibility|What kinds of limits a given design puts on the kinds of practical applications can be built using it|
 |Reliability to users|How safe the assumption that "what works today will work tomorrow" is for the system's users|
 |System stability|How the system degrades when there are problems|
 |Censorship concerns|Notes around what control the application provider or external political authorities have over what the users of a system can do or what information can be transmitted|
@@ -39,9 +39,9 @@ All the data and user management is controlled and owned by a single central aut
 
 **Pros**:
 
-* **Performance concerns**:  Performance is usually good as the central authority controls the entire system and is only bound by what can be done in a data centre and what bandwidth latency characteristics define the network between the server and client devices
-* **Design complexity**:  Little up-front design required (although local data migration may be required)
-* **Application flexibility**:  Simple to design and can be changed at any point (although this may disrupt clients)
+* **Performance concerns**:  Performance is usually good as the central authority controls the entire system and is only bound by what can be done in a data centre and what bandwidth or latency characteristics define the network between the server and client devices
+* **Design complexity**:  Little up-front design required (although local data migration may be required when changes are made)
+* **Application flexibility**:  Virtually any kind of system can be built this way
 * **Monetization opportunities**:  Easily monetized by the central authority as they have control over the users and, typically, ownership of their data or means of productivity
 
 **Cons**:
@@ -114,7 +114,7 @@ These systems may present themselves to users as traditional client-server syste
 
 # Peer-to-peer Systems
 
-These are systems which have no notion of the distinction between _server_ and _client_, treating them both as merely _nodes_ on the network.  While the bootstrapping of these networks typically has a quasi-centralized shape, there is nothing special about the _bootstrap nodes_ other than they are likely to be online.
+These are systems which have no notion of the distinction between _server_ and _client_, treating them both as merely _nodes_ on the network.  While the bootstrapping of these networks typically has a quasi-centralized shape, there is nothing special about the _bootstrap nodes_ other than they are likely to be online (and can be ignored by any users with no adverse effects).
 
 ![Peer-to-peer System](img/peer-to-peer.jpeg)
 
