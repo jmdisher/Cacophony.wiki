@@ -4,7 +4,7 @@ The types of systems we will define:
 
 * Centralized client-server systems
 * Federated systems
-* Blockchain-based systems
+* Blockchain-based systems (programmable blockchains)
 * Peer-to-peer systems
 
 Some related ideas will also be discussed:
@@ -87,11 +87,13 @@ These systems typically operate much like client-server systems, except that the
 
 These systems may present themselves to users as traditional client-server systems but, if they are made correctly, are not associated with any particular server instance and any user could theoretically interact with the application, themselves.
 
+In these systems (specifically programmable blockchains), the client signs the transaction associated with the change being made, and submits that to a gateway/node which will replicate the transaction to the nodes where new blocks are being mined.  The server hosting the application listens to changes in state in the relevant on-chain program(s) to update its own state.
+
 ![Blockchain-based System](img/blockchain-mediated.jpeg)
 
 **Examples**:
 
-* BitCoin
+* BitCoin (a good example of a blockchain but this applies more to programmable blockchains)
 * Ethereum (or other)-based DAO (Decentralized Autonomous Organization)
 
 **Source of truth**:  The blockchain.
@@ -102,13 +104,13 @@ These systems may present themselves to users as traditional client-server syste
 * **Reliability to users**:  In many cases, the system cannot be changed so clients can depend on it operating forever
 * **System stability**:  There is no single server to fail, so long as the network is stable
 * **Monetization opportunities**:  Monetization by the original creator, and sometimes even users, is theoretically possible
-* **Censorship concerns**:  Censoring data on a public blockchain is generally considered impossible
+* **Censorship concerns**:  Censoring data on a public blockchain is generally not feasible without blocking the system completely (not just censoring a transaction or application but the entire network).  Transaction-level censorship could be possible if the miners were colluding to control block production
 
 **Cons**:
 
 * **Performance concerns**:  Single transaction round-trip is slow, expensive, and may have complex consistency characteristics
 * **Performance concerns**:  Unsolvable scaling difficulties shared by all users
-* **Cost to operate**:  While single node cost is generally comparable to a single application server, network consensus is typically expensive to operate (in some cases, rivaling the value of some nations' GDP) so deploying new networks is rarely feasible
+* **Cost to operate**:  Running a single node is usually only slightly more expensive than a typical application server but the transaction cost is paid by the users, directly
 * **Design complexity**:  Generally completely inflexible, once deployed
 * **Application flexibility**:  Narrow use-cases restricted to mostly on-chain problem spaces
 
