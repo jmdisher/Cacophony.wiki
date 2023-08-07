@@ -130,13 +130,14 @@ These are systems which have no notion of the distinction between _server_ and _
 
 **Pros**:
 
-* **Performance concerns**:  Typically able to scale up cheaply due to _scatter-gather_ nature of data
+* **Performance concerns**:  Typically able to scale bandwidth cheaply due to _scatter-gather_ nature of data
 * **Cost to operate**:  Typically fairly cheap to operate single nodes (highly feasible for home users and non-commercial interests)
 * **System stability**:  A single failing node has no impact on the rest of the network
 * **Censorship concerns**:  Each node could be censored by both their operators as well as political authorities in their geographies, but none apply to the entire network
 
 **Cons**:
 
+* **Performance concerns**:  Finding data through the network can take a great deal of time unless it is _popular_ enough to be known by much of it
 * **Design complexity**:  More complicated to design
 * **Application flexibility**:  Typically very rigid in what they are meant to accomplish
 * **Monetization opportunities**:  Monetization options are typically highly limited
@@ -159,7 +160,7 @@ A key thing to remember is that most client-server systems are highly distribute
 
 This term is sometimes applied to systems which are fully centralized client-server systems which vaguely state that they use "blockchain" or "IPFS" somewhere in the description of their stack.
 
-These systems are either using a private blockchain for some part of their system's logic or may use a private IPFS swarm as a database but their source of truth is typically still controlled by a single authority and is usually not visible to external users.
+These systems are either using a private blockchain for some part of their system's logic or may use a private IPFS swarm as a database but their source of truth is typically still controlled by a single authority and is usually not visible to external users.  In this case, the system is not decentralized, at all, and is just a traditional client-server system with a slow and gratuitously complicated back-end.
 
 Another common example of this is a system which uses completely traditional client-server data and application logic but mentions something about "backing-up" on a public blockchain or peer-to-peer storage system.  These systems don't rely on these external systems and usually don't update them correctly or consistently.  If you were to remove the _decentralized_ components, the system would work exactly the same way, typically at a lower cost.
 
