@@ -36,6 +36,20 @@ An easy way to start viewing content is to follow the demo channel:  http://127.
 You are now connected to the Cacophony network!
 
 
+### Following new users
+
+Much like in the example above, if a Cacophony user gives you their public key (starts with `z`), then you can look them up and begin following them:  http://127.0.0.1:8000/following.html
+
+
+### Posting content
+
+If you just want to follow other users, you don't need to create a channel.  If you do want to begin posting content and attracting followers, you will need to create a channel key (which you can share to others so they can follow you), and begin publishing posts.
+
+Create a new channel by filling in the box with a name (name is just the name it will have in the system, not a permanent public name) and click "Create Channel" on the status page:  http://127.0.0.1:8000/status.html
+
+From there, you can create a draft and publish it from the publish page:  http://127.0.0.1:8000/publish.html
+
+
 # Older versions (pre-3.0)
 
 For more details of usage for earlier versions:
