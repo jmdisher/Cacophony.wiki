@@ -96,7 +96,7 @@ In these systems (specifically programmable blockchains), the client signs the t
 * BitCoin (a good example of a blockchain but this applies more to programmable blockchains)
 * Ethereum (or other)-based DAO (Decentralized Autonomous Organization)
 
-**Source of truth**:  The blockchain.
+**Source of truth**:  The blockchain (physically replicated by all nodes on the network).
 
 **Pros**:
 
