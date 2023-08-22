@@ -30,3 +30,11 @@ Cacophony has an option to refresh this for you: `java -jar Cacophony.jar --repu
 If another user can resolve your key but times-out while trying to fetch your data, this may mean that your node is inaccessible.
 
 This usually happens because your node being behind a NAT but IPFS can normally get around this, via UPnP.  In my experience, this is can fail because of rebooting the router but not restarting the IPFS daemon (it seems to only setup UPnP when first starting).
+
+## Failure to refresh followee data, despite them being online?
+
+[IPFS can sometimes take a long time to find data](https://github.com/jmdisher/Cacophony/wiki/IPFS-Behavioural-Observations#how-long-does-it-take-to-find-data).  Cacophony accounts for this by failing the refresh on partial data timeouts, so that it can retry later, instead of reporting a partial success with some data missing/broken.
+
+If they are still online and still updating their IPNS key, the data should eventually find its way around the network.
+
+This problem should be less common for channels which have many replicas.
