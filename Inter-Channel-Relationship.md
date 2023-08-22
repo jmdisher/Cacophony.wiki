@@ -22,21 +22,21 @@ This means that an increased follower count will increase the load on the author
 
 ## Do followees cache everything?
 
-Another point of scalability for this system is that only the author always hosts all of their own content.  Followees cache a more restricted set.  This includes the root node and other top-level meta-data documents.  When looking at the list of actual _posts_ (`CacophonyRecord` instances), a followee is currently set to cache all the post XML data (which is typically only a few KiB per post) and a random subset of the thumbnails and videos attached to these (as these can easily be very large).
+Another point of scalability for this system is that **only the author always hosts all of their own content**.  Followees cache a more restricted set.  **This includes the root node and other top-level meta-data documents**.  When looking at the list of actual _posts_ (`CacophonyRecord` instances), **a followee is currently set to cache all the post XML data** (which is typically only a few KiB per post) and a **random subset of the thumbnails and videos** attached to these (as these can easily be very large).
 
 ![What a followee caches](img/followee-fetch.jpeg)
 
-This "random subset" is constructed to favour the most recent posts, when first fetching data and when fetching updates.  Additionally, then the user's "followee cache" becomes full, video and thumbnail data will be randomly evicted.  When combined, and applied to the entire network, these 2 heuristics result in a selection where redundant copies of all data elements become more likely as more followers replicate the data but redundant copies of the most recent entries are incredibly likely, even with very few followers.
+This "random subset" is constructed to **favour the most recent posts**, when first fetching data and when fetching updates.  Additionally, **when the user's "followee cache" becomes full**, video and thumbnail data will be randomly evicted.  When combined, and applied to the entire network, these 2 heuristics result in a selection where redundant copies of all data elements become more likely as more followers replicate the data but redundant copies of the most recent entries are incredibly likely, even with very few followers.
 
 This results in a statistically likely availability of data, proportional to how likely it is to be requested:
 
-* Popular channels will have more requests but also more followers
-* Recent posts are more likely to have more requests but will always have lots of replicas
+* **Popular channels** will have more requests but also more followers
+* **Recent posts** are more likely to have more requests but will always have lots of replicas
 
 The consequences of these decisions (which files to cache and how much space to reserve for this cache) has the following design and practical consequences:
 
-* All meta-data files reachable from the author's published index are always cached by all followers.  This is because these are typically small and are needed by all followers in order to make decisions
-* It is perfectly acceptable for a follower node to tightly restrict how much data it wants to cache in its local node.  This may be because they have configured as small cache or because they are following lots of channels and they all share this cache
-* Ensuring a tighter video compression will result in smaller file sizes, limiting the cache pressure which your data applies to your followers, thus reducing the likelihood of cache eviction
-* The author always keeps a copy of all of its reachable data (everything except for deleted files or old versions of meta-data files)
-* The cache eviction algorithm favours keeping the more recent posts in the cache, as it assumes they will be in higher demand
+* All meta-data files reachable from the author's published index are always **cached by all followers**.  This is because these are typically small and are needed by all followers in order to make decisions
+* It is perfectly acceptable for a follower node to tightly restrict how much data it wants to cache in its local node.  This may be because they have configured a small cache or because they are following lots of channels and they all share this cache
+* Ensuring a tighter video compression will result in smaller file sizes, **limiting the cache pressure** which your data applies to your followers, thus reducing the likelihood of cache eviction
+* The **author always keeps a copy** of all of its reachable data (everything except for deleted files or old versions of meta-data files)
+* The cache eviction algorithm **favours keeping the more recent posts** in the cache, as it assumes they will be in higher demand
