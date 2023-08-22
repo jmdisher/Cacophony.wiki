@@ -5,9 +5,9 @@ However, a basic mechanism to allow discussions to become an _emergent_ property
 
 ## Considering real-world conversations
 
-In a broader sense, this problem already exists in the real world:  A conversation between 2 people is already composed of 2 people speaking a set of lines, themselves.  In that instance, responding to someone doesn't put your words in their mouth nor does it make rebroadcasting your response their responsibility.  Here, the idea of a "discussion" is already an emergent property as it is a synthetic structure inferred by both parties or a third-party who is listening to both.
+In a broader sense, this problem already exists in the real world:  A conversation between 2 people is already composed of 2 people speaking a set of lines, independently.  In that instance, responding to someone doesn't put your words in their mouth nor does it make rebroadcasting your response their responsibility.  Here, the idea of a "discussion" is already an emergent property as it is a synthetic structure inferred by both parties or a third-party who is listening to both.
 
-Similarly, this discussion is sheared in the example of listening to someone on the phone:  It doesn't sound like a rational discussion when you only hear one side.
+A situation where this may seem more obvious is when listening to someone on the phone:  It doesn't sound like a rational discussion when you only hear one side.
 
 These ideas and limitations have direct analogues in the Cacophony data model.
 
