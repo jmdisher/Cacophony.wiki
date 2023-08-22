@@ -5,6 +5,11 @@ Note that this project is intended as a test-bed for not only decentralized netw
 
 ## On-IPFS versus local data
 
+There are 2 different contexts where Cacophony data is discussed:
+
+* On-IPFS:  The actual XML data structures, defined by XSD, and stored on IPFS for communicating the data between Cacophony channels.  This is the common dialect that all Cacophony-related software must share.  In a sense, it could be considered the _Cacophony protocol_.  [Types related to on-IPFS data model](https://github.com/jmdisher/Cacophony/tree/master/src/com/jeffdisher/cacophony/data/global)
+* Local data:  The data which a Cacophony instance stores on the local file system which it uses to know how it is configured and what data it understands on the IPFS node.  This data only matters to the Cacophony reference implementation running locally.  [The top-level local data codec class](https://github.com/jmdisher/Cacophony/blob/master/src/com/jeffdisher/cacophony/data/LocalDataModel.java)
+
 The Cacophony local data model seeks to avoid duplication, wherever possible.  As a result, any information which is known to exist on the local IPFS node is NOT stored in the local data model.  This is done to keep data small (avoid duplicating the large leaf data elements) but also to avoid needing to rationalize redundant views of the same data (a problem which can happen in a duplication system but has no logical rationale).
 
 This means that the local model is very small (aside from draft storage, the rest of the system typically only stores a few kilobytes) but also has the consequence of needing to consult the local IPFS node for reading data.
@@ -14,32 +19,36 @@ Of specific note here is the data reachable from a given user's root CID:  The r
 
 ## Local data event stream
 
-Within the 2.0 development cycle, most of the local data storage (everything except for draft storage) was converted from more traditional flat files into something resembling an event stream.  This was done to avoid versioning complex serialized representations (as versioning each event in the stream is trivial) and to increase the versatility of how to interpret the data.
+The local data storage is composed of 2 kinds of data:  (1) The local data stream and (2) the local drafts.  The drafts are largely disconnected from the local data stream and not discussed here.
+
+The local data is stored much like an event stream.   This was done to avoid versioning complex serialized representations (as versioning each event in the stream is trivial) and to increase the versatility of how to interpret the data.
+
+This means that the model is read at start-up to create the data projections for the running system and is re-saved when shutting down.
 
 In future, this may also be used to permit various kinds of transactional storage actions and durability, but these concerns aren't typically important for local application storage so they have not been pursued yet.
 
-## WebSocket MVC-style events
 
-During the later part of the 2.0 development cycle, some of the traditional-looking REST-style data polling operations in the front-end were replaced with WebSockets containing streams of changes.
+## WebSocket-based UI updates
+
+The Cacophony UI uses a combination of WebSockets and REST calls to fetch data to display as well as to request changes to happen in the system.
 
 While this approach likely cannot be used by traditional web front-ends (since they expect to carry many concurrent users and likely don't want the cost of the persistent socket for each of them), it does allow the front-end to be built in more the style of a traditional desktop application:  Instead of polling for data model updates, it can be directly notified when the underlying data model changes.
 
-This gives a feel to the design which is similar to traditional model-view-controller approaches:
+To this end, WebSockets are used in cases where data is _changing_ (list of posts associated with a user, replies to a post, status of the system, etc) and REST calls are used for requesting actions to take place on the server or for fetching specific pieces of data.
 
-* Model lives in the Cacophony server (including both the source of truth but also the server's own projections) and basic model projections can exist in the front-end (minimum required to bind the UI together)
-* View exists purely within the front-end, allowing for an arbitrary number of projections or clients
-* Controller logic is still done via REST calls (this was attempted via WebSockets but just added complexity for no benefit as the stateful nature of the connection offered no advantages)
+For example, a WebSocket may be opened to listen for updates to a user's list of posts, a REST call may request that the user be polled, the new post CID which arrives on the WebSocket is then resolved to the actual post content via another REST call.
 
 
 ## On-IPFS XSD schema and generated glue
 
 The on-IPFS data model uses XML.  This is partly due to it being language-agnostic (as opposed to JSON which contains some JavaScript _isms_), being well-supported across different environments for a long time, and having a well-defined schema definition language (XSD) which can be used to encode many of the data rules declaratively.
 
+The schema files for version 2 of the on-IPFS data model can be found here:  https://github.com/jmdisher/Cacophony/tree/master/xsd
 The schema files for version 1 of the on-IPFS data model can be found here:  https://github.com/jmdisher/Cacophony/tree/master/xsd/global
 
 The script which is run locally to generate the glue code can be found here:  https://github.com/jmdisher/Cacophony/blob/master/src/generate_data.sh
 
-The `GlobalData` helpers for serializing/deserializing the glue objects can be found here:  https://github.com/jmdisher/Cacophony/blob/master/src/com/jeffdisher/cacophony/data/global/GlobalData.java
+The `GlobalData` and `Abstract*` helpers for serializing/deserializing/wrapping the glue objects can be found here:  https://github.com/jmdisher/Cacophony/tree/master/src/com/jeffdisher/cacophony/data/global
 
 
 ## Cacophony "Commands"
@@ -48,9 +57,9 @@ Cacophony is mostly designed around the idea that high-level "Command" objects e
 
 These commands are implementations of the `ICommand` interface and can mostly be found here:  https://github.com/jmdisher/Cacophony/tree/master/src/com/jeffdisher/cacophony/commands
 
-An example of running such a command in the simple command-line mode can be found here:  https://github.com/jmdisher/Cacophony/blob/9efba22f7c59034f94926d5ce504be2b3aedd42b/src/com/jeffdisher/cacophony/Cacophony.java#L117
+An example of running such a command in the simple command-line mode can be found here:  https://github.com/jmdisher/Cacophony/blob/a96c9748e51c64453835f5ce30221bf3781be44c/src/com/jeffdisher/cacophony/Cacophony.java#L141
 
-The [interactive server](https://github.com/jmdisher/Cacophony/blob/master/src/com/jeffdisher/cacophony/interactive/InteractiveServer.java) synthesizes these command objects for some of its operations, as well.  For example, here is a case where the REST entry-point for editing a post uses the same command as the command-line:  https://github.com/jmdisher/Cacophony/blob/9efba22f7c59034f94926d5ce504be2b3aedd42b/src/com/jeffdisher/cacophony/interactive/POST_Form_EditPost.java#L50
+The [interactive server](https://github.com/jmdisher/Cacophony/blob/master/src/com/jeffdisher/cacophony/interactive/InteractiveServer.java) synthesizes these command objects for some of its operations, as well.  For example, here is a case where the REST entry-point for editing a post uses the same command as the command-line:  https://github.com/jmdisher/Cacophony/blob/a96c9748e51c64453835f5ce30221bf3781be44c/src/com/jeffdisher/cacophony/interactive/POST_Form_EditPost.java#L51
 
 
 ## IO Scheduling
