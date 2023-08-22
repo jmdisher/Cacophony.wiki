@@ -27,9 +27,11 @@ Each of the boxes shown maps directly to a single IPFS CID.  This has the conseq
 
 ## CacophonyRoot
 
-This is the root data element for every channel and there is always precisely 1 active index.  It refers directly to the **cacophony.description**, **cacophony.recommendations**, and **cacophony.records** data elements by CID.
+This is the root data element for every channel and there is always precisely 1 active root element for a given channel.  It refers directly to the `cacophony.description`, `cacophony.recommendations`, and `cacophony.records` data elements by CID.
 
-It is the root node CID which is signed and published to IPNS when a change is made on Cacophony, thus allowing followers to see the new updates by polling for changes on this public key.
+It is **the root node CID which is signed and published to IPNS** when a change is made on Cacophony, thus allowing followers to see the new updates by polling for changes on this public key.
+
+It is worth noting that this element changes every time there is a modification to any other element in the tree (as it is the root node in the Merkle Tree).  When a new version is created and published, it is considered the **active root element of the channel** and the previous versions are considered defunct.  Note that defunct versions typically still exist on the network, as those belong to followees, but the active version will eventually be adopted as they see that it was published.
 
 This element cannot be larger than `16 KiB`:  https://github.com/jmdisher/Cacophony/blob/a96c9748e51c64453835f5ce30221bf3781be44c/src/com/jeffdisher/cacophony/utils/SizeLimits2.java#L17C30-L17C30
 
@@ -54,7 +56,7 @@ This element cannot be larger than `128 KiB`:  https://github.com/jmdisher/Cacop
 
 ## CacophonyRecords
 
-This is a list of all of the CacophonyRecord elements published to the channel, listed by CID.
+This is a list of all of the `CacophonyRecord` elements published to the channel, listed by CID.
 
 This data element can easily become quite large as it contains an entry for every post made to the channel, even though this is just the CID.  In order to minimize needless changes on large elements, new entries should be added at the end of the list.
 
@@ -72,7 +74,7 @@ This element cannot be larger than `128 KiB`:  https://github.com/jmdisher/Cacop
 
 ## CacophonyExtensionVideo
 
-The only currentlly-defined `extension` type, as of version 4.0.  This allows for extra video fails to be attached to the record.  These files can be of different resolutions/codecs, or may be audio only.
+The only currentlly-defined `extension` type, as of version 4.0.  This allows for extra video files to be attached to the record.  These files can be of different resolutions/codecs, or may be audio only.
 
 This element is stored inline in `CacophonyRecord` so it doesn't have an independent size limit.
 
