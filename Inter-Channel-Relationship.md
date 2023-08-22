@@ -40,3 +40,10 @@ The consequences of these decisions (which files to cache and how much space to 
 * Ensuring a tighter video compression will result in smaller file sizes, **limiting the cache pressure** which your data applies to your followers, thus reducing the likelihood of cache eviction
 * The **author always keeps a copy** of all of its reachable data (everything except for deleted files or old versions of meta-data files)
 * The cache eviction algorithm **favours keeping the more recent posts** in the cache, as it assumes they will be in higher demand
+
+
+## Viewing data not cached
+
+The followee cache is meant as a form of _pro-active load-balancing_.  However, there are other paths to request data which it does not cover.  If the user tries to read data which doesn't belong to them and is not in the followee cache, then the [explicit cache](https://github.com/jmdisher/Cacophony/wiki/Implementation-Considerations#explicit-cache) is used, instead.
+
+The key point to remember here is that the **followee cache is only populated** in response to new followees being added or existing followees publishing new content.  The **explicit cache** covers all other data request and caching cases.
