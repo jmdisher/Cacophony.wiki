@@ -1,4 +1,4 @@
-This document is meant as a high-level jumping-off point into understanding Cacophony.  It assumes some minimal familiarity with IPFS and basic understanding of network software, but nothing in deep detail.  This is written based on [the 2.1 release](https://github.com/jmdisher/Cacophony/releases/tag/v2.1).
+This document is meant as a high-level jumping-off point into understanding Cacophony.  It assumes some minimal familiarity with IPFS and basic understanding of network software, but nothing in deep detail.  This is written based on [the 4.0 release](https://github.com/jmdisher/Cacophony/releases/tag/v4.0).
 
 
 ## What is this?
@@ -18,6 +18,7 @@ These are the goals which were considered within scope to solve within the Cacop
 * have some solution to different resolutions
 * consume content from other users without central user database
 * share content to other users such that the bandwidth cost scales sub-linearly relative to consumer count
+* allow posts to reference other posts to which they are a reply in order to allow a form of discussion to emerge
 
 
 ### Out of scope
@@ -28,13 +29,13 @@ These concerns are considered out of scope for Cacophony (at least so far):
   * there is no central user database so nowhere to "search"
   * this more-closely resembles the open internet where some kind of search engine may be useful
   * users can _recommend_ a channel, which allows for a rudimentary user web
-  * in 3.1, changes to the data model may allow some minimal user discovery
+  * users can _reply_ to other posts, which allows those seeing their post to discover the parent post and its user
 * content search
   * there is no central storage location so nowhere to "search"
   * this more-closely resembles the open internet where some kind of search engine may be useful
 * feedback/discussion capability
   * the content is owned by the user and is stored as immutable on IPFS so other users can't write to it
-  * in 3.1, changes to the data model may allow the emergence of something akin to a _discussion thread_
+  * users can create posts which _reply_ to other posts.  This kind of meta-data allows for the rendering of post relationships, such that discussion threads become an emergent property
 * access restriction
   * the assumption is that this is only intended for sharing public content
   * as their is no central data owner, access restrictions would require a sort of data element encryption, which is out of scope
@@ -56,11 +57,7 @@ To touch on the most **basic usage**:  If users A and B are both running IPFS no
 
 This basically means that the there is **no central storage or user management authority**.  That is, **no specific web site or company** running this.
 
-While IPFS is inherently decentralized, some of the applications which use it still function in a mostly centralized way (as in, they still have a central server and often a central company or group of people who authorize the _blessing_ of the data they use as _authoritative_).  Cacophony, on the other hand, is **designed to be purely decentralized**, sitting directly on top of a locally-running IPFS node and depending on no central server or organization.
-
-More details on the distinction between client-server and peer-to-peer are discussed here:  [Peer-to-Peer-versus-Client-Server](/jmdisher/Cacophony/wiki/Peer-to-Peer-versus-Client-Server)
-
-The [home wiki page also discusses decentralization](/jmdisher/Cacophony/wiki#what-does-decentralized-mean)
+This is explored in greater depth in [Defining Decentralization](https://github.com/jmdisher/Cacophony/wiki/Defining-Decentralization).
 
 
 ## How does it work?
@@ -72,7 +69,7 @@ Fundamentally, Cacophony stores 2 kinds of information:
 
 All the meta-data and leaf files are reachable from the top-level meta-data "root", which is signed by the user's **private key**.  The corresponding **public key** is also how the users are identified, since there is no centralized user management.  See the [appendix for public-private keys](https://github.com/jmdisher/Cacophony/wiki/Introductory-Summary/_edit#public-private-keys) for an explanation of what this means.
 
-![Basic sketch of user meta-data](img/high-level-data.jpg)
+![Basic sketch of user meta-data](img/data-model.jpeg)
 
 
 ### How does a follower get the data?
@@ -170,16 +167,12 @@ Cacophony is, at its heart, an experiment and attempt to bolster conversation ar
 
 ### Discoverability
 
-Currently, **finding other users on the system is difficult**.  Aside from finding their public key in some other location, where you already know them, the only way users can find each other is via the users recommended by users they are already following.
+Currently, **finding other users on the system is difficult**.  Aside from finding their public key in some other location, where you already know them, finding users isn't obvious (as their is no central user database).  However, Cacophony does provide some ways to discover other users:
 
-There are some [discussions underway related to data model changes](/jmdisher/Cacophony/discussions/3) which may allow for more complex data references within the user meta-data, allowing for easier user **discovery and more complex interactions**, directly within the decentralized data model.
+* users can find each other is via the users recommended by users they are already following
+* users can read the parent post to which one of the users they already follow is replying to and discover the author ([more information around replies and discussion threads](https://github.com/jmdisher/Cacophony/wiki/ReplyTo-Considerations))
 
 ![User C can see B via recommendation, but that is all](img/follow-recommend.jpg)
-
-
-### Cache flexibility
-
-Currently, the **local data cache is fairly rigid** in that it only replicates the followee data it decides it should cache but doesn't allow the user any ability to cache additional data for local use.  This renders the system unable to handle any but the simplest use-cases.  **The plans for version 3.0 are largely based around addressing this**.
 
 
 ##  Appendix
