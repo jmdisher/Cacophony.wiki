@@ -31,13 +31,17 @@ This is the root data element for every channel and there is always precisely 1 
 
 It is the root node CID which is signed and published to IPNS when a change is made on Cacophony, thus allowing followers to see the new updates by polling for changes on this public key.
 
-This element is very small and of effectively constant size.
+This element cannot be larger than 16 KiB:  https://github.com/jmdisher/Cacophony/blob/a96c9748e51c64453835f5ce30221bf3781be44c/src/com/jeffdisher/cacophony/utils/SizeLimits2.java#L17C30-L17C30
+
 
 ## CacophonyDescription
 
 This is a simple sort of _user profile_ data element.  Most of its data is stored inline but the user pic image is stored out-of-line, and referenced by CID.
 
-This data element is typically not very large.
+This element cannot be larger than 64 KiB:  https://github.com/jmdisher/Cacophony/blob/a96c9748e51c64453835f5ce30221bf3781be44c/src/com/jeffdisher/cacophony/utils/SizeLimits2.java#L24
+
+Further, if there is an attached image for the user, it cannot be larger than 2 MiB:  https://github.com/jmdisher/Cacophony/blob/a96c9748e51c64453835f5ce30221bf3781be44c/src/com/jeffdisher/cacophony/utils/SizeLimits2.java#L30
+
 
 ## CacophonyRecommendations
 
@@ -45,11 +49,17 @@ This is just a list of other channel public keys.  This allows for inter-channel
 
 This data element is typically relatively small but is a linear size on the number of recommended channels.  In order to minimize needless changes on large elements, new entries should be added at the end of the list.
 
+This element cannot be larger than 128 KiB:  https://github.com/jmdisher/Cacophony/blob/a96c9748e51c64453835f5ce30221bf3781be44c/src/com/jeffdisher/cacophony/utils/SizeLimits2.java#L36
+
+
 ## CacophonyRecords
 
 This is a list of all of the CacophonyRecord elements published to the channel, listed by CID.
 
 This data element can easily become quite large as it contains an entry for every post made to the channel, even though this is just the CID.  In order to minimize needless changes on large elements, new entries should be added at the end of the list.
+
+This element cannot be larger than 1 MiB:  https://github.com/jmdisher/Cacophony/blob/a96c9748e51c64453835f5ce30221bf3781be44c/src/com/jeffdisher/cacophony/utils/SizeLimits2.java#L43
+
 
 ## CacophonyRecord
 
@@ -57,6 +67,11 @@ This is a single leaf node in the meta-data structure, describing a single post 
 
 Of special note, there is also an inline `extension` element which can be used to attach other information or meaning to a single record, based on the type given.
 
+This element cannot be larger than 128 KiB:  https://github.com/jmdisher/Cacophony/blob/a96c9748e51c64453835f5ce30221bf3781be44c/src/com/jeffdisher/cacophony/utils/SizeLimits2.java#L50
+
+
 ## CacophonyExtensionVideo
 
 The only currentlly-defined `extension` type, as of version 4.0.  This allows for extra video fails to be attached to the record.  These files can be of different resolutions/codecs, or may be audio only.
+
+This element is stored inline in `CacophonyRecord` so it doesn't have an independent size limit.
