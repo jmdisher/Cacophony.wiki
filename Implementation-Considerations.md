@@ -68,7 +68,7 @@ The IPFS library Cacophony uses for interacting with the local node provides a s
 
 Additionally, we must consider how most of the IPFS operations fail as a timeout.  For example, trying to `pin` a CID which doesn't exist will just result in the node searching for it on the network, forever.  Note that this is the nature of the type of system that IPFS is:  Not all of the data model is in a single place so there isn't exactly a "file not found" result, more of a "you aren't looking hard enough".
 
-Cacophony handles this case by using different timeout thresholds for different operations, as found in [IpfsConnection](https://github.com/jmdisher/Cacophony/blob/master/src/com/jeffdisher/cacophony/logic/IpfsConnection.java).
+Cacophony handles this case by using different timeout thresholds for different operations, as found in [IpfsConnection](https://github.com/jmdisher/Cacophony/blob/master/src/com/jeffdisher/cacophony/IpfsConnection.java).
 
 The main concern here is that a `pin` operation could take a very long time if it is pinning a large piece of data, while it could also take a long time since the data isn't found.  In order to fast-fail the cases where the data isn't found, we typically only attempt a `pin` after successfully looking up the `size` of the data (since we typically need to check it is within limits, anyway).  While this can still fail in the pin due to the data disappearing, this at least allows for a fast-fail detection in the common case.
 
@@ -77,10 +77,14 @@ The main concern here is that a `pin` operation could take a very long time if i
 
 The logic behind how the followee data refresh is done is important and complex enough that it is fully documented within the source code so check there for both the in-depth explanation of how it works but also the physical implementation:  https://github.com/jmdisher/Cacophony/blob/master/src/com/jeffdisher/cacophony/logic/FolloweeRefreshLogic.java
 
+**In summary**:  The algorithm caches all of the followee's meta-data but only the post attachments of a random selection of the posts they have made, favouring the most recent posts.  Further, it does this incrementally, only building the cache of meta-data, and attachment subset, over the course of multiple synchronization operations (synchronizing 5 at a time).
+
 
 ## Followee cache management algorithm
 
 Similarly to the followee refresh logic, the cache logic is complex and important to the core system so it is documented in the source:  https://github.com/jmdisher/Cacophony/blob/master/src/com/jeffdisher/cacophony/logic/CacheAlgorithm.java
+
+**In summary**:  Whenever a followee refresh is attempted, and the followee cache is too close to being full, the algorithm will randomly choose eviction victims until the cache is below its target size.
 
 
 ## Explicit cache
