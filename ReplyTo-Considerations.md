@@ -16,11 +16,11 @@ These ideas and limitations have direct analogues in the Cacophony data model.
 
 The `replyTo` field was added as an optional field in a `CacophonyRecord` in Version 2 of the data model (supported in version 3.1 and created in version 4.0).
 
-While most posts made do not include this post, one can add it as a reference to another `CacophonyRecord` (by CID).
+While most posts made do not include this field, one can add it as a reference to another `CacophonyRecord` (by CID).
 
-This kind of _back-pointer_ allows for tooling to infer what the conversational context of both posts would be, with arbitrary complexity.
+This kind of _back-pointer_ allows for tooling to infer what the conversational context of both posts would be, with arbitrary complexity.  That is, any length of conversation and any number of participants, so long as each is only responding to a single post (as the number of posts responding to you is unbounded and not part of your data).
 
-Additionally, it introduces a new form of user discovery since a third-party may only see the reply through the users they are following and could discover the original speaker through this back-pointer.
+Additionally, it introduces a new form of user discovery since a third-party may only see the reply through the users they are following and could discover the original speaker through this back-pointer.  This allows for an organic clustering of users related through interests and discussions, much like how real-world social bonds are formed (not having a machine select candidates).
 
 
 ## Illustrating emergent discussions
