@@ -100,3 +100,17 @@ It only depends on [types](#types).
 ## Types
 
 The common types used across the system.  There is almost no behaviour in this package, beyond maybe some parsing helpers related to the types.  Some of the types here are truly universal (such as `IpfsFile`) while others are just here since they have multiple consuming packages which are otherwise unrelated (like `DataSerializer`, for example).
+
+
+# Key Classes
+
+When trying to understand how the implementation works, it can be useful to know the highlights of where specific pieces of the implementation fit.  This list of key classes exists as a sort of jumping-off point for understanding where specific pieces of functionality are rooted:
+
+* [Cacophony](https://github.com/jmdisher/Cacophony/blob/master/src/com/jeffdisher/cacophony/Cacophony.java):  The location of `main()` which calls out to parse the command line, sets up the initial environment, and executes the command.
+* [InteractiveServer](https://github.com/jmdisher/Cacophony/blob/master/src/com/jeffdisher/cacophony/interactive/InteractiveServer.java):  The top-level of the REST/WebSocket server where the in-memory caches are built, web end-points are registered, and where the main thread waits for server shutdown.
+* [GlobalData2](https://github.com/jmdisher/Cacophony/blob/master/src/com/jeffdisher/cacophony/data/global/GlobalData2.java):  Where the XSD schemas are loaded and applied when reading/writing the associated classes.
+* [RealConfigFileSystem](https://github.com/jmdisher/Cacophony/blob/master/src/com/jeffdisher/cacophony/data/local/RealConfigFileSystem.java):  The class which provides direct access to the local filesystem for the opcode stream and drafts.
+* [LocalDataModel](https://github.com/jmdisher/Cacophony/blob/master/src/com/jeffdisher/cacophony/data/LocalDataModel.java):  Contains all the projections of the on-disk data, manages the read-write lock around these structures, and manages writing changes to disk.
+* [BackgroundOperations](https://github.com/jmdisher/Cacophony/blob/master/src/com/jeffdisher/cacophony/interactive/BackgroundOperations.java):  The scheduler for background followee refresh and home channel republication.
+* [MultiThreadedScheduler](https://github.com/jmdisher/Cacophony/blob/master/src/com/jeffdisher/cacophony/scheduler/MultiThreadedScheduler.java):  Provides the `Future*` objects so that the network can run in the background.
+* [VideoProcessor](https://github.com/jmdisher/Cacophony/blob/master/src/com/jeffdisher/cacophony/interactive/VideoProcessor.java):  The top-level class responsible for calling out to `ffmpeg`, on the local system, to compress the raw video.
