@@ -49,10 +49,3 @@ Create a new channel by filling in the box with a name (name is just the name it
 
 From there, you can create a draft and publish it from the publish page:  http://127.0.0.1:8000/publish.html
 
-
-# Older versions (pre-3.0)
-
-For more details of usage for earlier versions:
-
-* [Version 1.x](https://github.com/jmdisher/Cacophony/wiki/Usage:-Version-1.x)
-* [Version 2.x](https://github.com/jmdisher/Cacophony/wiki/Usage:-Version-2.x)
