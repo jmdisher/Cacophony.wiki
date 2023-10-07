@@ -93,11 +93,11 @@ While Cacophony will automatically cache recent data from users you are followin
 
 ![Explicit cache for posts](img/explicit-record.jpeg)
 
-The data cached for an explicitly loaded post (from a user not followed or from a non-cached followee post) is what one might expect:  The post meta-data, the thumbnail, and the video.
+The data cached for an explicitly loaded post (from a user not followed or from a non-cached followee post) is what one might expect:  The post meta-data, the thumbnail, and the video.  Note that the explicit cache can be asked to cache only some of this data, and later asked to find the rest (maybe only the meta-data is required for a list of unknown posts but the thumbnail and video are required to actually view it in detail).
 
 ![Explicit cache for users](img/explicit-user.jpeg)
 
-The data cached for an explicitly loaded user (not a home user or a followee) is a bit different.  This is the data required to navigate information which describes and connects them, but not what they have posted:  Root, description, and recommendation meta-data and their user pic.
+The data cached for an explicitly loaded user (not a home user or a followee) is a bit different.  This is the data required to navigate information which describes and connects them, and a way to see their posts (in case any of these should be explicitly loaded), but not the posts, themselves:  Root, description, record list, and recommendation meta-data and their user pic.
 
 
 ## Generated Version.java
