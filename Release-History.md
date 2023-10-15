@@ -12,7 +12,7 @@ At a high-level, Cacophony is currently has 3 releases planned:
 * (DONE) **Version 3.0**:  Multi-channel support and improved cache operations
   * (DONE) **Version 3.1**:  Support reading on-IPFS data model v2
 * (DONE) **Version 4.0**:  Switch to on-IPFS data model v2 and basic support for posting/showing replies and discussion threads
-  * **Version 4.1**:  Rebuilt UI from the top-down to better reflect common use-cases
+  * (DONE) **Version 4.1**:  Rebuilt UI from the top-down to better reflect common use-cases
 
 ## Version 1.0
 
@@ -73,29 +73,15 @@ Switch to on-IPFS data model v2 and basic support for posting/showing replies an
 
 ### Version 4.1
 
-Cacophony, so far, has evolved from a system which was designed to demonstrate that this kind of peer-to-peer data model can be used to solve a real problem.  This worked, but resulted in a front-end user interface which was constructed in a more "bottom-up" fashion:  "What UI can be built on top of these commands?" as opposed to "How do we adapt/replace the commands to better reflect the UI needs?".
+This is done:  https://github.com/jmdisher/Cacophony/releases/tag/v4.1
 
-As a result, the plan is to completely rebuild the UI, effectively from scratch, to address specific usage patterns.
+Changes in version:
 
-Additionally, there are plans to change the local data to better reflect more flexible data loading patterns.
+* substantial UI updates
+* provide more control over explicit cache clearing
+* make more of the "index list" pages fully-dynamic
+* store more complete data about unknown users, when explicitly resolved
+* create a "discussion tree" view
+* automatically fetch meta-data elements (and probably thumbnails) when navigating non-cached users, only asking for confirmation when fetching large video/audio leaf elements
 
-Ideas in plan:
-
-* Disable static content caching
-* Allow for more ad-hoc data caching descriptions in storage
-* Create a "CID blacklist" mechanism
-* Replace most "index list" REST end-points with WebSockets (mostly a testing change and de-duplication)
-* Create a "discussion tree" view
-* Automatically fetch meta-data elements (and probably thumbnails) when navigating non-cached users, only asking for confirmation when fetching large video/audio leaf elements
-
-
-# Future?
-
-Beyond version 4.1, there are no concrete plans.  Some ideas in the brainstorming pile are:
-
-* Pluggable web UI:  Allow third-party web interfaces to be created, depending only on the Cacophony server's interface to maintain compatibility.  This is because those with front-end development talents and systems-level development talents rarely overlap so decoupling the project allows these concerns to be managed completely independently.
-* Different kinds of content:  New kinds of record extensions for file distribution, web logging (although this is already basically supported), photo albums, etc.
-* Encryption:  Given that all the data is currently public, which may not be desired, it may be convenient to support internal encryption/decryption of specific channels (assuming the decryption key was communicated some other way).
-* Improved support for quasi-centralized gateways:  While the core of Cacophony is decentralized, gateways which curate selected data for specific communities or provide the hosting capabilities to mobile users will likely eventually be of interest.  It may be useful for this reference implementation to offer basic support for these use-cases.
-* Should we create a JavaFX entry-point and build in order to side-step the Java dependency?
-* Create a "lite" version of Cacophony which can be purely hosted directly from IPFS, without any persistent process.  This would be limited in what it could do but could at least allow navigating the system and maybe some simple blogging
+While there are no plans for releases after 4.1, that may eventually change.  See [Future Possibilities](https://github.com/jmdisher/Cacophony/wiki/Future-Possibilities) for some thoughts around potential future work.
