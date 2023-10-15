@@ -1,0 +1,8 @@
+Beyond version 4.1, there are no concrete plans.  Some ideas in the brainstorming pile are:
+
+* Pluggable web UI:  Allow third-party web interfaces to be created, depending only on the Cacophony server's interface to maintain compatibility.  This is because those with front-end development talents and systems-level development talents rarely overlap so decoupling the project allows these concerns to be managed completely independently.
+* Different kinds of content:  New kinds of record extensions for file distribution, web logging (although this is already basically supported), photo albums, etc.
+* Encryption:  Given that all the data is currently public, which may not be desired, it may be convenient to support internal encryption/decryption of specific channels (assuming the decryption key was communicated some other way).
+* Improved support for quasi-centralized gateways:  While the core of Cacophony is decentralized, gateways which curate selected data for specific communities or provide the hosting capabilities to mobile users will likely eventually be of interest.  It may be useful for this reference implementation to offer basic support for these use-cases.
+* Should we create a JavaFX entry-point and build in order to side-step the Java dependency?
+* Create a "lite" version of Cacophony which can be purely hosted directly from IPFS, without any persistent process.  This would be limited in what it could do but could at least allow navigating the system and maybe some simple blogging
