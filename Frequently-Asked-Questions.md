@@ -18,3 +18,11 @@
 
 **Long answer**:  The default command is based on some local experimentation on an Ubuntu Linux system but is likely not ideal for all circumstances:  `ffmpeg -i -  -c:v libvpx-vp9 -b:v 256k -filter:v fps=15 -c:a libopus -b:a 32k -f webm  -`.  `--overrideCommand` will allow you to change this to whatever you want but **BE CAREFUL** as this command is run directly on your machine, as the user running Cacophony, so make sure it isn't a command you wouldn't run, yourself.  As long as the command accepts input video via standard input and writes output video to standard output, Cacophony will be able to use it and will even be able to detect progress for the UI progress bar (this is based on how much of the input file has been sent into the command - if the tool applies appropriate back-pressure, the progress bar will seem sensible).
 
+
+### Why don't you just pin an entire directory of the user's videos?
+
+**Short answer**:  While that would work, it would be inflexible to the point where local caches would grow unbounded and only addresses a small part of the system
+
+**Long answer**:  This approach makes sense when doing full synchronization of a directory of data across multiple nodes, as it is a one-liner.  From there, some naming convention or internal meta-data could be used to materialize a high-level meaning on top of this data.  It could then be updated as new content was added, via IPNS.  This would have the downside of requiring that all the data be synchronized, all the time, which wouldn't be feasible within Cacophony's goals.  Not only would this make it difficult to control partial synchronization and and the periodic data eviction, but the bulk of the design _is_ the meta-data, which would still need to be addressed, in any system.
+
+
